@@ -1,0 +1,128 @@
+[
+  {
+    "clip_id": "cc0_east_ball",
+    "arm_key": "open_o3_video",
+    "motion_mask": false,
+    "raw_output": "<think>The video shows an <obj>orange ball</obj><box>[176,185,349,290]</box>at<t>0.00</t>s on the left side of the screen. As time progresses, the <obj>orange ball</obj><box>[306,185,476,302]</box>at<t>0.56</t>s moves to the right. By <t>2.36</t>s, the <obj>orange ball</obj><box>[382,185,550,302]</box>at<t>2.36</t>s has moved further to the right and is positioned towards the far right of the frame. This consistent movement from left to right confirms that the ball is moving rightward.</think>\n<answer>B</answer>",
+    "latency_s": 52.92
+  },
+  {
+    "clip_id": "cc0_east_ball",
+    "arm_key": "open_o3_video",
+    "motion_mask": true,
+    "raw_output": "<think>The video shows an <obj>orange ball</obj><box>[34,139,155,260]</box>at<t>0.00</t>s on the left side of the screen. As time progresses, the <obj>orange ball</obj><box>[286,172,398,286]</box>at<t>1.56</t>s moves towards the right. By observing its position at different times, we can see that it consistently moves from the left to the right. This indicates a rightward movement. The <motion obj=\"orange ball\" dir=\"E\" speed=\"moderate\" scale=\"approaching\"/>.</think>\n<answer>B</answer>",
+    "latency_s": 42.86
+  },
+  {
+    "clip_id": "cc0_approaching_box",
+    "arm_key": "open_o3_video",
+    "motion_mask": false,
+    "raw_output": "<think>The video shows a <obj>blue object</obj><box>[260,155,389,273]</box>at<t>0.00</t>s appearing on screen. As time progresses, the <obj>blue object</obj><box>[260,155,389,273]</box>at<t>0.56</t>s moves closer to the viewer, growing larger. By <t>2.96</t>s, the <obj>blue object</obj><box>[260,155,389,273]</box>at<t>2.96</t>s has reached its closest point and begins to move away again. This confirms that the object is initially moving toward the camera before receding.</think>\n<answer>B</answer>",
+    "latency_s": 50.52
+  },
+  {
+    "clip_id": "cc0_approaching_box",
+    "arm_key": "open_o3_video",
+    "motion_mask": true,
+    "raw_output": "<think>The video shows a <obj>blue object</obj><box>[290,172,353,239]</box>at<t>0.00</t>s appearing in the center of the screen. At <t>1.56</t>s, the <obj>blue object</obj><box>[286,172,353,239]</box>at<t>1.56</t>s has grown larger and moved slightly upwards. This indicates that the object is moving closer to the camera while also shifting position. The consistent growth in size confirms the object's approach towards the viewer.</think>\n<answer>B</answer>",
+    "latency_s": 40.24
+  },
+  {
+    "clip_id": "cc0_bounce_3x",
+    "arm_key": "open_o3_video",
+    "motion_mask": false,
+    "raw_output": "<think>The video shows two green balls. At the beginning, there is a single <obj>ball</obj><box>[294,126,353,202]</box>at<t>0.00</t>s. This ball jumps upwards and then falls back down. A second <obj>ball</obj><box>[294,273,353,349]</box>at<t>0.56</t>s appears below the first one. It also jumps upwards and returns to the ground. The first ball completes its jump by <t>2.36</t>s, and the second ball finishes its jump at <t>2.92</t>s. Both balls have completed their respective jumps. Therefore, the green ball jumps up and returns to the ground twice.</think>\n<answer>B</answer>",
+    "latency_s": 50.37
+  },
+  {
+    "clip_id": "cc0_bounce_3x",
+    "arm_key": "open_o3_video",
+    "motion_mask": true,
+    "raw_output": "<think>The video shows a single green ball moving vertically on a grid background. At the beginning, the <obj>green ball</obj><box>[294,260,353,319]</box>at<t>0.00</t>s is at the bottom of the screen. It then jumps upwards, reaching its highest point around <t>1.56</t>s. After peaking, the <obj>green ball</obj><box>[294,181,353,244]</box>at<t>1.56</t>s starts its descent back towards the ground. By <t>2.52</t>s, the <obj>green ball</obj><box>[294,181,353,244]</box>at<t>2.52</t>s has returned to the initial ground level. This entire sequence of jumping up and returning down is observed once.</think>\n<answer>A</answer>",
+    "latency_s": 59.06
+  },
+  {
+    "clip_id": "cc0_east_ball",
+    "arm_key": "open_o3_mcot_no_vg",
+    "motion_mask": false,
+    "raw_output": "<think>The video shows an orange ball moving across a grid. At the beginning of the animation, the <obj>orange ball</obj><box>[109,134,206,227]</box>at<t>0.10</t>s is on the left side of the screen. As time progresses, the  <obj>orange ball</obj><box>[185,197,282,286]</box>at<t>0.56</t>s<obj>orange ball</obj><box>[265,214,362,302]</box>at<t>1.39</t>s<motion obj=\"orange ball\" dir=\"E\" speed=\"moderate\" scale=\"approaching\"/> moves to the right, and by <t>2.36</t>s, it has moved further towards the right edge of the frame. This continuous movement confirms that the ball is traveling from left to right.</think>\n<answer>B</answer>",
+    "latency_s": 5.7
+  },
+  {
+    "clip_id": "cc0_east_ball",
+    "arm_key": "open_o3_mcot_no_vg",
+    "motion_mask": true,
+    "raw_output": "<think>The video shows an orange ball's movement. At the beginning, the <obj>orange ball</obj><box>[34,139,130,235]</box>at<t>0.0</t>s is positioned on the left side of the screen. As time progresses, the <obj>orange ball</obj><box>[269,187,376,286]</box>at<t>1.56</t>s<motion obj=\"orange ball\" dir=\"E\" speed=\"moderate\" scale=\"approaching\"/> moves to the right, passing through the center of the frame. This continuous shift towards the right confirms that the ball is moving rightward.</think>\n<answer>B</answer>",
+    "latency_s": 3.0
+  },
+  {
+    "clip_id": "cc0_approaching_box",
+    "arm_key": "open_o3_mcot_no_vg",
+    "motion_mask": false,
+    "raw_output": "<think>The video shows a blue rectangular object with yellow circles on a grid background. At the beginning, the <obj>blue object</obj><box>[286,164,353,202]</box>at<t>0.10</t>s is small and centered. As time progresses, the  <obj>blue object</obj><box>[286,164,353,202]</box>at<t>0.56</t>s <obj>blue object</obj><box>[286,164,353,202]</box>at<t>1.39</t>s<obj>blue object</obj><box>[286,164,353,202]</box>at<t>2.36</t>s<motion obj=\"blue object\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> grows larger while remaining in the same central position on the screen. This indicates that the object is getting closer to the camera without changing its horizontal position.</think>\n<answer>B</answer>",
+    "latency_s": 4.45
+  },
+  {
+    "clip_id": "cc0_approaching_box",
+    "arm_key": "open_o3_mcot_no_vg",
+    "motion_mask": true,
+    "raw_output": "<think>The video shows a blue rectangular object on a grid background. At the beginning, the <obj>blue object</obj><box>[290,173,353,231]</box>at<t>0.0</t>s is small and centered. As time progresses, the  <obj>blue object</obj><box>[286,173,353,231]</box>at<t>1.56</t>s<obj>blue object</obj><box>[286,173,353,231]</box>at<t>2.52</t>s<motion obj=\"blue object\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> grows larger while remaining in the same central position on the screen. This indicates that the object is getting closer to the viewer without changing its horizontal position, confirming it is moving toward the camera.</think>\n<answer>B</answer>",
+    "latency_s": 3.85
+  },
+  {
+    "clip_id": "cc0_bounce_3x",
+    "arm_key": "open_o3_mcot_no_vg",
+    "motion_mask": false,
+    "raw_output": "<think>The video shows a green ball's motion. At the beginning, the <obj>green ball</obj><box>[294,146,353,206]</box>at<t>0.00</t>s is on the ground. It then jumps upwards. The <obj>green ball</obj><box>[294,146,353,206]</box>at<t>0.56</t>s reaches its highest point and starts descending. Finally, the <obj>green ball</obj><box>[294,146,353,206]</box>at<t>2.96</t>s<motion obj=\"green ball\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> collides with the ground and bounces back up. This entire sequence of jumping up and returning to the ground line happens once.</think>\n<answer>A</answer>",
+    "latency_s": 3.77
+  },
+  {
+    "clip_id": "cc0_bounce_3x",
+    "arm_key": "open_o3_mcot_no_vg",
+    "motion_mask": true,
+    "raw_output": "<think>The video shows a green ball's motion. At the beginning, the <obj>green ball</obj><box>[294,260,353,319]</box>at<t>0.0</t>s is on the ground line. It then jumps upwards. The <obj>green ball</obj><box>[298,172,353,231]</box>at<t>1.56</t>s<motion obj=\"green ball\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> reaches its highest point and starts descending back towards the ground. By the end of the segment, the <obj>green ball</obj><box>[294,260,353,319]</box>at<t>3.12</t>s<motion obj=\"green ball\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> has returned to the ground line. This single jump is the only event captured in this short clip.</think>\n<answer>A</answer>",
+    "latency_s": 4.1
+  },
+  {
+    "clip_id": "cc0_east_ball",
+    "arm_key": "open_o3_mcot",
+    "motion_mask": false,
+    "raw_output": "<think>The video shows an orange ball moving across the screen. At the beginning of the animation, the <obj>orange ball</obj><box>[109,134,206,227]</box>at<t>0.10</t>s is on the left side of the frame. As time progresses, the  <obj>orange ball</obj><box>[185,197,282,286]</box>at<t>0.56</t>s<obj>orange ball</obj><box>[265,214,362,302]</box>at<t>1.39</t>s<motion obj=\"orange ball\" dir=\"E\" speed=\"moderate\" scale=\"approaching\"/> moves to the right, and by <t>2.36</t>s, it has moved further towards the right edge of the frame. This continuous movement confirms that the ball is traveling from left to right.</think>\n<answer>B</answer>",
+    "latency_s": 8.0
+  },
+  {
+    "clip_id": "cc0_east_ball",
+    "arm_key": "open_o3_mcot",
+    "motion_mask": true,
+    "raw_output": "<think>The video shows an orange ball's movement. Initially, at <t>0.00</t>s, the <obj>orange ball</obj><box>[46,139,155,247]</box>at<t>0.00</t>s is positioned on the left side of the screen. As time progresses, by <t>1.56</t>s, the <obj>orange ball</obj><box>[286,181,394,286]</box>at<t>1.56</t>s has moved to the right side of the screen. This clear trajectory confirms that the ball moves from left to right, which corresponds to moving rightward (East).</think>\n<answer>B</answer>",
+    "latency_s": 3.04
+  },
+  {
+    "clip_id": "cc0_approaching_box",
+    "arm_key": "open_o3_mcot",
+    "motion_mask": false,
+    "raw_output": "<think>The video shows a blue rectangular object with yellow circles on a grid background. At the beginning, the <obj>blue object</obj><box>[286,164,353,210]</box>at<t>0.10</t>s is small and centered. As time progresses, the  <obj>blue object</obj><box>[286,164,353,210]</box>at<t>0.56</t>s <obj>blue object</obj><box>[286,164,353,210]</box>at<t>1.39</t>s<obj>blue object</obj><box>[286,164,353,210]</box>at<t>2.36</t>s<motion obj=\"blue object\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> grows larger while remaining in the same central position on the screen. This indicates that the object is getting closer to the camera without changing its horizontal position.</think>\n<answer>B</answer>",
+    "latency_s": 4.4
+  },
+  {
+    "clip_id": "cc0_approaching_box",
+    "arm_key": "open_o3_mcot",
+    "motion_mask": true,
+    "raw_output": "<think>The video shows a blue rectangular object on a grid background. At the beginning, the <obj>blue object</obj><box>[290,173,353,231]</box>at<t>0.00</t>s is centered on the screen. As time progresses, the <obj>blue object</obj><box>[286,173,353,231]</box>at<t>1.56</t>s<motion obj=\"blue object\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> remains in the same position relative to the grid lines, indicating that it is not moving closer to or farther from the viewer. This confirms that the object is completely frozen in place.</think>\n<answer>D</answer>",
+    "latency_s": 3.16
+  },
+  {
+    "clip_id": "cc0_bounce_3x",
+    "arm_key": "open_o3_mcot",
+    "motion_mask": false,
+    "raw_output": "<think>The video shows a green ball's motion. At the beginning, the <obj>green ball</obj><box>[294,146,353,206]</box>at<t>0.06</t>s is on the ground line. It then jumps upwards. The <obj>green ball</obj><box>[294,146,353,206]</box>at<t>0.56</t>s reaches its highest point and starts descending. Finally, the <obj>green ball</obj><box>[294,146,353,206]</box>at<t>2.96</t>s<motion obj=\"green ball\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> returns to the ground line. This entire sequence of jumping up and returning to the ground line occurs once.</think>\n<answer>A</answer>",
+    "latency_s": 4.5
+  },
+  {
+    "clip_id": "cc0_bounce_3x",
+    "arm_key": "open_o3_mcot",
+    "motion_mask": true,
+    "raw_output": "<think>The video shows a green ball's motion. At the beginning, the <obj>green ball</obj><box>[294,260,353,319]</box>at<t>0.0</t>s is on the ground line. It then jumps upwards. By <t>1.56</t>s, the <obj>green ball</obj><box>[294,181,353,244]</box>at<t>1.56</t>s<motion obj=\"green ball\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> has reached its highest point and starts descending. Finally, at <t>3.12</t>s, the <obj>green ball</obj><box>[294,122,353,181]</box>at<t>3.12</t>s<motion obj=\"green ball\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> collides with the ground again, completing one full jump cycle. This sequence confirms that the ball jumps once.</think>\n<answer>A</answer>",
+    "latency_s": 5.93
+  }
+]

@@ -1,0 +1,752 @@
+{
+  "open_o3_video": {
+    "arm_key": "open_o3_video",
+    "transformers_version": "5.1.0",
+    "n": 30,
+    "correct": 13,
+    "acc": 43.333,
+    "elapsed_sec": 86.9,
+    "records": [
+      {
+        "uid": "0xn2krjNMvFlo3qX",
+        "question_type": "Action Order",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "3erf5fUUfdJfjaLd",
+        "question_type": "Action Order",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "Aa8Q3L5sPuC3DvNg",
+        "question_type": "Action Order",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "AbNsC7BYocSVQLKX",
+        "question_type": "Action Order",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "DRNzuJ87QYzScEks",
+        "question_type": "Action Order",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "0jYFnfJlKftCc06Q_2",
+        "question_type": "Camera Motion",
+        "gt": "B",
+        "pred": "B",
+        "correct": 1,
+        "raw": "B"
+      },
+      {
+        "uid": "4LOswOBKotKPBqii_1",
+        "question_type": "Camera Motion",
+        "gt": "C",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      },
+      {
+        "uid": "52l5IKLrUHVLE4EP_0",
+        "question_type": "Camera Motion",
+        "gt": "B",
+        "pred": "B",
+        "correct": 1,
+        "raw": "B"
+      },
+      {
+        "uid": "CkQUbzHVoVCTqC7Z_3",
+        "question_type": "Camera Motion",
+        "gt": "D",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "CnnnGBbCUzJohiPO_5",
+        "question_type": "Camera Motion",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "13E7CBnDUEC77KK6_5",
+        "question_type": "Location-related Motion",
+        "gt": "C",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      },
+      {
+        "uid": "3PaFwZDQRDjgfpDg_2",
+        "question_type": "Location-related Motion",
+        "gt": "B",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "3gO8CfvumulPDaAI_0",
+        "question_type": "Location-related Motion",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "4JCJYpDYDduZFr3t_2",
+        "question_type": "Location-related Motion",
+        "gt": "D",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "6Fvy0okelNMA49N6_3",
+        "question_type": "Location-related Motion",
+        "gt": "D",
+        "pred": "D",
+        "correct": 1,
+        "raw": "D"
+      },
+      {
+        "uid": "0V18YTIGvpz6T8OF_3",
+        "question_type": "Motion Recognition",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "0qppkX9S2fchOKsv",
+        "question_type": "Motion Recognition",
+        "gt": "A",
+        "pred": "A",
+        "correct": 1,
+        "raw": "A"
+      },
+      {
+        "uid": "3hqiB3I1JzThp7lY",
+        "question_type": "Motion Recognition",
+        "gt": "D",
+        "pred": "B",
+        "correct": 0,
+        "raw": "B"
+      },
+      {
+        "uid": "5Ji5Dw3DtRxBuiAU_3",
+        "question_type": "Motion Recognition",
+        "gt": "A",
+        "pred": "B",
+        "correct": 0,
+        "raw": "B"
+      },
+      {
+        "uid": "7MnG1mrigSbFcwbI_0",
+        "question_type": "Motion Recognition",
+        "gt": "D",
+        "pred": "D",
+        "correct": 1,
+        "raw": "D"
+      },
+      {
+        "uid": "2JAWtDRkUqfoTqip",
+        "question_type": "Motion-related Objects",
+        "gt": "A",
+        "pred": "A",
+        "correct": 1,
+        "raw": "A"
+      },
+      {
+        "uid": "39DhHszy057vWNAd_2",
+        "question_type": "Motion-related Objects",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "3cI4088McpiSeIw7_1",
+        "question_type": "Motion-related Objects",
+        "gt": "D",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      },
+      {
+        "uid": "4kPykQkiWR9q7qFV",
+        "question_type": "Motion-related Objects",
+        "gt": "D",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "8UA2YQKJYBO3OOro_4",
+        "question_type": "Motion-related Objects",
+        "gt": "A",
+        "pred": "A",
+        "correct": 1,
+        "raw": "A"
+      },
+      {
+        "uid": "1WoO5g8rbXnhFqiU",
+        "question_type": "Repetition Count",
+        "gt": "B",
+        "pred": "D",
+        "correct": 0,
+        "raw": "D"
+      },
+      {
+        "uid": "8hNpQNJ08tKaHZJe",
+        "question_type": "Repetition Count",
+        "gt": "B",
+        "pred": "D",
+        "correct": 0,
+        "raw": "D"
+      },
+      {
+        "uid": "CWBOtkJ7M6uDG75t_2",
+        "question_type": "Repetition Count",
+        "gt": "B",
+        "pred": "B",
+        "correct": 1,
+        "raw": "B"
+      },
+      {
+        "uid": "DFCUXSYa7SgCjNhp",
+        "question_type": "Repetition Count",
+        "gt": "A",
+        "pred": "D",
+        "correct": 0,
+        "raw": "D"
+      },
+      {
+        "uid": "DU4VCBKYWVtvAQqt",
+        "question_type": "Repetition Count",
+        "gt": "D",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      }
+    ]
+  },
+  "open_o3_mcot_no_vg": {
+    "arm_key": "open_o3_mcot_no_vg",
+    "transformers_version": "5.1.0",
+    "n": 30,
+    "correct": 13,
+    "acc": 43.333,
+    "elapsed_sec": 63.2,
+    "records": [
+      {
+        "uid": "0xn2krjNMvFlo3qX",
+        "question_type": "Action Order",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "3erf5fUUfdJfjaLd",
+        "question_type": "Action Order",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "Aa8Q3L5sPuC3DvNg",
+        "question_type": "Action Order",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "AbNsC7BYocSVQLKX",
+        "question_type": "Action Order",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "DRNzuJ87QYzScEks",
+        "question_type": "Action Order",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "0jYFnfJlKftCc06Q_2",
+        "question_type": "Camera Motion",
+        "gt": "B",
+        "pred": "B",
+        "correct": 1,
+        "raw": "B"
+      },
+      {
+        "uid": "4LOswOBKotKPBqii_1",
+        "question_type": "Camera Motion",
+        "gt": "C",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      },
+      {
+        "uid": "52l5IKLrUHVLE4EP_0",
+        "question_type": "Camera Motion",
+        "gt": "B",
+        "pred": "B",
+        "correct": 1,
+        "raw": "B"
+      },
+      {
+        "uid": "CkQUbzHVoVCTqC7Z_3",
+        "question_type": "Camera Motion",
+        "gt": "D",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "CnnnGBbCUzJohiPO_5",
+        "question_type": "Camera Motion",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "13E7CBnDUEC77KK6_5",
+        "question_type": "Location-related Motion",
+        "gt": "C",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      },
+      {
+        "uid": "3PaFwZDQRDjgfpDg_2",
+        "question_type": "Location-related Motion",
+        "gt": "B",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "3gO8CfvumulPDaAI_0",
+        "question_type": "Location-related Motion",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "4JCJYpDYDduZFr3t_2",
+        "question_type": "Location-related Motion",
+        "gt": "D",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "6Fvy0okelNMA49N6_3",
+        "question_type": "Location-related Motion",
+        "gt": "D",
+        "pred": "D",
+        "correct": 1,
+        "raw": "D"
+      },
+      {
+        "uid": "0V18YTIGvpz6T8OF_3",
+        "question_type": "Motion Recognition",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "0qppkX9S2fchOKsv",
+        "question_type": "Motion Recognition",
+        "gt": "A",
+        "pred": "A",
+        "correct": 1,
+        "raw": "A"
+      },
+      {
+        "uid": "3hqiB3I1JzThp7lY",
+        "question_type": "Motion Recognition",
+        "gt": "D",
+        "pred": "B",
+        "correct": 0,
+        "raw": "B"
+      },
+      {
+        "uid": "5Ji5Dw3DtRxBuiAU_3",
+        "question_type": "Motion Recognition",
+        "gt": "A",
+        "pred": "B",
+        "correct": 0,
+        "raw": "B"
+      },
+      {
+        "uid": "7MnG1mrigSbFcwbI_0",
+        "question_type": "Motion Recognition",
+        "gt": "D",
+        "pred": "D",
+        "correct": 1,
+        "raw": "D"
+      },
+      {
+        "uid": "2JAWtDRkUqfoTqip",
+        "question_type": "Motion-related Objects",
+        "gt": "A",
+        "pred": "A",
+        "correct": 1,
+        "raw": "A"
+      },
+      {
+        "uid": "39DhHszy057vWNAd_2",
+        "question_type": "Motion-related Objects",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "3cI4088McpiSeIw7_1",
+        "question_type": "Motion-related Objects",
+        "gt": "D",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      },
+      {
+        "uid": "4kPykQkiWR9q7qFV",
+        "question_type": "Motion-related Objects",
+        "gt": "D",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "8UA2YQKJYBO3OOro_4",
+        "question_type": "Motion-related Objects",
+        "gt": "A",
+        "pred": "A",
+        "correct": 1,
+        "raw": "A"
+      },
+      {
+        "uid": "1WoO5g8rbXnhFqiU",
+        "question_type": "Repetition Count",
+        "gt": "B",
+        "pred": "D",
+        "correct": 0,
+        "raw": "D"
+      },
+      {
+        "uid": "8hNpQNJ08tKaHZJe",
+        "question_type": "Repetition Count",
+        "gt": "B",
+        "pred": "D",
+        "correct": 0,
+        "raw": "D"
+      },
+      {
+        "uid": "CWBOtkJ7M6uDG75t_2",
+        "question_type": "Repetition Count",
+        "gt": "B",
+        "pred": "B",
+        "correct": 1,
+        "raw": "B"
+      },
+      {
+        "uid": "DFCUXSYa7SgCjNhp",
+        "question_type": "Repetition Count",
+        "gt": "A",
+        "pred": "D",
+        "correct": 0,
+        "raw": "D"
+      },
+      {
+        "uid": "DU4VCBKYWVtvAQqt",
+        "question_type": "Repetition Count",
+        "gt": "D",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      }
+    ]
+  },
+  "open_o3_mcot": {
+    "arm_key": "open_o3_mcot",
+    "transformers_version": "5.1.0",
+    "n": 30,
+    "correct": 13,
+    "acc": 43.333,
+    "elapsed_sec": 88.0,
+    "records": [
+      {
+        "uid": "0xn2krjNMvFlo3qX",
+        "question_type": "Action Order",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "3erf5fUUfdJfjaLd",
+        "question_type": "Action Order",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "Aa8Q3L5sPuC3DvNg",
+        "question_type": "Action Order",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "AbNsC7BYocSVQLKX",
+        "question_type": "Action Order",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "DRNzuJ87QYzScEks",
+        "question_type": "Action Order",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "0jYFnfJlKftCc06Q_2",
+        "question_type": "Camera Motion",
+        "gt": "B",
+        "pred": "B",
+        "correct": 1,
+        "raw": "B"
+      },
+      {
+        "uid": "4LOswOBKotKPBqii_1",
+        "question_type": "Camera Motion",
+        "gt": "C",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      },
+      {
+        "uid": "52l5IKLrUHVLE4EP_0",
+        "question_type": "Camera Motion",
+        "gt": "B",
+        "pred": "B",
+        "correct": 1,
+        "raw": "B"
+      },
+      {
+        "uid": "CkQUbzHVoVCTqC7Z_3",
+        "question_type": "Camera Motion",
+        "gt": "D",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "CnnnGBbCUzJohiPO_5",
+        "question_type": "Camera Motion",
+        "gt": "A",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "13E7CBnDUEC77KK6_5",
+        "question_type": "Location-related Motion",
+        "gt": "C",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      },
+      {
+        "uid": "3PaFwZDQRDjgfpDg_2",
+        "question_type": "Location-related Motion",
+        "gt": "B",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "3gO8CfvumulPDaAI_0",
+        "question_type": "Location-related Motion",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "4JCJYpDYDduZFr3t_2",
+        "question_type": "Location-related Motion",
+        "gt": "D",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "6Fvy0okelNMA49N6_3",
+        "question_type": "Location-related Motion",
+        "gt": "D",
+        "pred": "D",
+        "correct": 1,
+        "raw": "D"
+      },
+      {
+        "uid": "0V18YTIGvpz6T8OF_3",
+        "question_type": "Motion Recognition",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "0qppkX9S2fchOKsv",
+        "question_type": "Motion Recognition",
+        "gt": "A",
+        "pred": "A",
+        "correct": 1,
+        "raw": "A"
+      },
+      {
+        "uid": "3hqiB3I1JzThp7lY",
+        "question_type": "Motion Recognition",
+        "gt": "D",
+        "pred": "B",
+        "correct": 0,
+        "raw": "B"
+      },
+      {
+        "uid": "5Ji5Dw3DtRxBuiAU_3",
+        "question_type": "Motion Recognition",
+        "gt": "A",
+        "pred": "B",
+        "correct": 0,
+        "raw": "B"
+      },
+      {
+        "uid": "7MnG1mrigSbFcwbI_0",
+        "question_type": "Motion Recognition",
+        "gt": "D",
+        "pred": "D",
+        "correct": 1,
+        "raw": "D"
+      },
+      {
+        "uid": "2JAWtDRkUqfoTqip",
+        "question_type": "Motion-related Objects",
+        "gt": "A",
+        "pred": "A",
+        "correct": 1,
+        "raw": "A"
+      },
+      {
+        "uid": "39DhHszy057vWNAd_2",
+        "question_type": "Motion-related Objects",
+        "gt": "C",
+        "pred": "C",
+        "correct": 1,
+        "raw": "C"
+      },
+      {
+        "uid": "3cI4088McpiSeIw7_1",
+        "question_type": "Motion-related Objects",
+        "gt": "D",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      },
+      {
+        "uid": "4kPykQkiWR9q7qFV",
+        "question_type": "Motion-related Objects",
+        "gt": "D",
+        "pred": "C",
+        "correct": 0,
+        "raw": "C"
+      },
+      {
+        "uid": "8UA2YQKJYBO3OOro_4",
+        "question_type": "Motion-related Objects",
+        "gt": "A",
+        "pred": "A",
+        "correct": 1,
+        "raw": "A"
+      },
+      {
+        "uid": "1WoO5g8rbXnhFqiU",
+        "question_type": "Repetition Count",
+        "gt": "B",
+        "pred": "D",
+        "correct": 0,
+        "raw": "D"
+      },
+      {
+        "uid": "8hNpQNJ08tKaHZJe",
+        "question_type": "Repetition Count",
+        "gt": "B",
+        "pred": "D",
+        "correct": 0,
+        "raw": "D"
+      },
+      {
+        "uid": "CWBOtkJ7M6uDG75t_2",
+        "question_type": "Repetition Count",
+        "gt": "B",
+        "pred": "B",
+        "correct": 1,
+        "raw": "B"
+      },
+      {
+        "uid": "DFCUXSYa7SgCjNhp",
+        "question_type": "Repetition Count",
+        "gt": "A",
+        "pred": "D",
+        "correct": 0,
+        "raw": "D"
+      },
+      {
+        "uid": "DU4VCBKYWVtvAQqt",
+        "question_type": "Repetition Count",
+        "gt": "D",
+        "pred": "A",
+        "correct": 0,
+        "raw": "A"
+      }
+    ]
+  }
+}

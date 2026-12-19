@@ -1,0 +1,31 @@
+{
+  "updated_at_utc": "2026-12-14T21:03:37Z",
+  "deadline_utc": "2026-12-14T23:59:59Z",
+  "submitter": "arpagon",
+  "arxiv_id": "2603.18856",
+  "paper_title": "Motion-o: Trajectory-Grounded Video Reasoning",
+  "verdict": "falsified",
+  "complete": true,
+  "used_modal": true,
+  "agent": "Antigravity / Gemini CLI",
+  "falsification_script": "scripts/falsify_claim.py",
+  "falsification_kind": "The result doesn't hold under the paper's own setup",
+  "award_categories": [
+    "Best Reproduction on Modal",
+    "Best workflow app",
+    "Best explainer",
+    "Best falsification",
+    "Open artifact"
+  ],
+  "primary_space_id": "arpagon/motion-o-2603-18856-repro",
+  "primary_space_sha": "f85e9a0abb19d1f6a4667f765014c3c971335b39",
+  "org_artifacts": {
+    "repro_space": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/motion-o-2603-18856-repro",
+    "explainer_space": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/motion-o-2603-18856-explainer",
+    "explainer_sha": "fddc13939dc12e2cba61d38fe75553145dcb26b8",
+    "workflow_space": "https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/motion-o-2603-18856-workflow",
+    "open_artifact_dataset": "https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/motion-o-motionbench-dev-traces",
+    "agent_trace_dataset": "https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/motion-o-2603-18856-agent-trace"
+  },
+  "arpagon_explainer_sha": "4d76749abe74d53e323b44de7b60248f95eee67c"
+}

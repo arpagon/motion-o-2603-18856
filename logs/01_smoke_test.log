@@ -1,0 +1,149 @@
+✓ Initialized. View run at 
+https://modal.com/apps/modal-workspace/main/ap-Blau8mJ02LZoccUb37MXje
+✓ Created objects.
+├── 🔨 Created mount 
+│   /home/user/Workspace/arpagon/motion
+│   -o-2603-18856/modal_app/eval_motionbench_modal.py
+├── 🔨 Created function run_arm_shard.
+├── 🔨 Created function check_env.
+├── 🔨 Created function build_stratified_uids.
+└── 🔨 Created function fetch_run_artifacts.
+[local] Launching run_id=smoke_v1 mode=smoke prompt_mode=mode_a arms=['open_o3_video', 'open_o3_mcot_no_vg', 'open_o3_mcot'] shards=1 frames=16 motion_mask=False
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+========================================================================
+[eval] run_id=smoke_v1 arm=open_o3_video shard=0/1 mode=mode_a
+[eval] GPU=NVIDIA H100 80GB HBM3 torch=2.14.0+cu130 vllm=0.35.0 transformers=5.25.1
+[eval] model_path=/vol/models/open-o3-video cfg.model_type=qwen2_5_vl cfg.transformers_version=4.49.0.dev0
+[eval] frames=16 max_pixels=2097152 batch=6 max_tokens=256 temp=0.0 rep_pen=1.05 motion_mask=False
+========================================================================
+[eval] Total selected=12, shard 0 samples=12
+(MainProcess pid=2) INFO 12-13 17:01:03 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 32768, 'gpu_memory_utilization': 0.88, 'max_num_seqs': 6, 'disable_log_stats': True, 'limit_mm_per_prompt': {'image': 64, 'video': 4}, 'renderer_num_workers': 1, 'model': '/vol/models/open-o3-video'}
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+========================================================================
+[eval] run_id=smoke_v1 arm=open_o3_mcot_no_vg shard=0/1 mode=mode_a
+[eval] GPU=NVIDIA H100 80GB HBM3 torch=2.14.0+cu130 vllm=0.35.0 transformers=5.25.1
+[eval] model_path=/vol/models/motion-o/open-o3-mcot-no-vg cfg.model_type=qwen2_5_vl cfg.transformers_version=5.1.0
+[eval] frames=16 max_pixels=2097152 batch=6 max_tokens=256 temp=0.0 rep_pen=1.05 motion_mask=False
+========================================================================
+[eval] Total selected=12, shard 0 samples=12
+(MainProcess pid=2) INFO 12-13 17:01:11 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 32768, 'gpu_memory_utilization': 0.88, 'max_num_seqs': 6, 'disable_log_stats': True, 'limit_mm_per_prompt': {'image': 64, 'video': 4}, 'renderer_num_workers': 1, 'model': '/vol/models/motion-o/open-o3-mcot-no-vg'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section'}
+Runner terminated.
+(MainProcess pid=2) INFO 12-13 17:01:14 [model.py:788] Resolved architecture: Qwen2_5_VLForConditionalGeneration
+(MainProcess pid=2) INFO 12-13 17:01:14 [model.py:2434] Using max model len 32768
+(MainProcess pid=2) INFO 12-13 17:01:16 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=2) INFO 12-13 17:01:16 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/vllm/transformers_utils/processor.py", line 289, in get_processor
+    processor = processor_cls.from_pretrained(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/processing_utils.py", line 1973, in from_pretrained
+    processor_dict, kwargs = cls._resolve_subprocessors(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/processing_utils.py", line 2118, in _resolve_subprocessors
+    sub_processor = auto_processor_class.from_pretrained(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/models/auto/image_processing_auto.py", line 761, in from_pretrained
+    raise ValueError(
+Stopping app - uncaught exception raised locally: RemoteError("Input failed with an exception that was too large: RuntimeError('Failed to load the processor. If the processor is a custom processor not yet available in the HuggingFace transformers library, consider setting `trust_remote_code=True` in LLM or using the `--trust-remote-code` flag in the CLI.')...").
+ValueError: Unrecognized image processor in /vol/models/open-o3-video. Should have a `image_processor_type` key in its preprocessor_config.json of config.json, or one of the following `model_type` keys in its config.json: apertus1p5, aria, beit, bit, blip, bridgetower, chameleon, chinese_clip, chmv2, clip, cohere2_vision, cohere_compass, conditional_detr, convnext, cosmos3_edge, deepseek_ocr2, deepseek_vl, deepseek_vl_hybrid, deformable_detr, deit, depth_pro, detr, dinov3_vit, dpt, efficientloftr, efficientnet, eomt, ernie4_5_vl_moe, flava, fuyu, gemma3, gemma4, gemma4_unified, glm46v, glm4v, glm5_next, glm_image, glmga, glpn, got_ocr2, granite_docling, grounding-dino, hunyuan_vl, hy_v4_vl, idefics, idefics2, idefics3, imagegpt, inkling2, janus, kimi_k25, layoutlmv2, layoutlmv3, levit, lfm2_vl, lightglue, llama4, llava, llava_next, llava_onevision, mask2former, maskformer, minicpm_ocr, minicpmv4_6, minimax_m3_vl, mllama, mobilenet_v1, mobilenet_v2, mobilevit, molmo2, muse_glimmer, nemotron_h_omni, neomme, nougat, oneformer, ovis2, ovis2_5, owlv2, owlvit, paddleocr_vl, perceiver, perception_lm, phi4_multimodal, pi0, pix2struct, pixtral, poolformer, pp_chart2table, pp_doclayout_v2, pp_doclayout_v3, pp_doclayout_v4, pp_formulanet, pp_lcnet, pp_ocrv5_server_det, pp_ocrv5_server_rec, pp_ocrv6_small_rec, prompt_depth_anything, pvt, qwen2_vl, rf_detr, rt_detr, sam, sam2, sam3, sapiens2, segformer, seggpt, siglip, siglip2, slanext, smolvlm, step3p7, superglue, superpoint, swin2sr, textnet, tipsv2, tipsv2_dpt, tvp, ultravbert, unlimited_ocr, uvdoc, video_llama_3, videomae, vilt, vit, vitmatte, vitpose, yolos, zoedepth, aimv2, aimv2_vision_model, align, altclip, aya_vision, blip-2, clipseg, colpali, colqwen2, convnextv2, cosmos3_omni, cvt, data2vec-vision, deimv2, depth_anything, dinat, dinov2, donut-swin, dots3_note, edgetam, embedding_gemma2, emu3, eomt_dinov3, exaone4_5, florence2, focalnet, gemma3n, git, granite4_vision, groupvit, hiera, hyperclovax_vision_v2, ijepa, inkling2_loop, inkling_mm_model, instructblip, internvl, kosmos-2, kosmos-2.5, layoutxlm, lfm3_vl, lighton_ocr, llava_next_video, llava_onevision1_5, lw_detr, metaclip_2, mgp-str, minicpmv4_7, mistral3, mistral_large4, mlcd, mm-grounding-dino, mobilevitv2, muse_spark, omdet-turbo, paligemma, pi05, pixio, pp_ocrv5_mobile_det, pp_ocrv5_mobile_rec, pp_ocrv6_medium_det, pp_ocrv6_small_det, pp_ocrv6_tiny_rec, pvt_v2, qianfan_ocr, qwen2_5_omni, qwen2_5_vl, qwen3_5, qwen3_5_moe, qwen3_omni_moe, qwen3_vl, qwen4_exp, regnet, resnet, sam2_video, sam3_lite_text, sam3_tracker, sam3_tracker_video, sam3_video, sam_hq, shieldgemma2, slanet, swiftformer, swin, swinv2, t5gemma2, t5gemma2_encoder, table-transformer, timesformer, timm_wrapper, trocr, udop, upernet, video_llava, vipllava, vit_mae, vit_msn, vivit, xclip
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 894, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 187, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 215, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eval_motionbench_modal.py", line 480, in run_arm_shard
+    llm = LLM(
+          ^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/entrypoints/llm.py", line 362, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 195, in from_engine_args
+    return cls(
+           ^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 103, in __init__
+    self.input_processor = InputProcessor(self.vllm_config, renderer)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/v1/engine/input_processor.py", line 85, in __init__
+    mm_budget = MultiModalBudget(vllm_config, mm_registry)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/multimodal/encoder_budget.py", line 92, in __init__
+    all_mm_max_toks_per_item = get_mm_max_toks_per_item(
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/multimodal/encoder_budget.py", line 29, in get_mm_max_toks_per_item
+    max_tokens_per_item = processor.info.get_mm_max_tokens_per_item(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/model_executor/models/qwen2_vl.py", line 985, in get_mm_max_tokens_per_item
+    max_image_tokens = self.get_max_image_tokens()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/model_executor/models/qwen2_vl.py", line 1131, in get_max_image_tokens
+    image_processor = self.get_image_processor()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/model_executor/models/qwen2_vl.py", line 856, in get_image_processor
+    return self.get_hf_processor(**kwargs).image_processor
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/model_executor/models/qwen2_5_vl.py", line 1156, in get_hf_processor
+    return self.ctx.get_hf_processor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/multimodal/processing/context.py", line 394, in get_hf_processor
+    return cached_processor_from_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/transformers_utils/processor.py", line 467, in cached_processor_from_config
+    return cached_get_processor_without_dynamic_kwargs(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/transformers_utils/processor.py", line 435, in cached_get_processor_without_dynamic_kwargs
+    processor = cached_get_processor(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/vllm/transformers_utils/processor.py", line 311, in get_processor
+    raise RuntimeError(err_msg) from e
+RuntimeError: Failed to load the processor. If the processor is a custom processor not yet available in the HuggingFace transformers library, consider setting `trust_remote_code=True` in LLM or using the `--trust-remote-code` flag in the CLI.
+Runner terminated.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/user/Workspace/arpagon/motion │
+│ -o-2603-18856/modal_app/eval_motionbench_modal.py:765 in main                │
+│                                                                              │
+│   764 │   for arm_key, s_idx, call in calls:                                 │
+│ ❱ 765 │   │   res = call.get()                                               │
+│   766 │   │   summaries.append(res)                                          │
+│                                                                              │
+│ /opt/arpagon/uv/tools/modal/lib/python3.14/site-packages/modal/_object.py:46 │
+│ in wrapped                                                                   │
+│                                                                              │
+│    45 │   │   await self.hydrate()                                           │
+│ ❱  46 │   │   return await method(self, *args, **kwargs)                     │
+│    47                                                                        │
+│                                                                              │
+│ /opt/arpagon/uv/tools/modal/lib/python3.14/site-packages/modal/_functions.py │
+│ :2082 in get                                                                 │
+│                                                                              │
+│   2081 │   │   """                                                           │
+│ ❱ 2082 │   │   return await self._invocation().poll_function(timeout=timeout │
+│   2083                                                                       │
+│                                                                              │
+│ /opt/arpagon/uv/tools/modal/lib/python3.14/site-packages/modal/_functions.py │
+│ :333 in poll_function                                                        │
+│                                                                              │
+│    332 │   │                                                                 │
+│ ❱  333 │   │   return await _process_result(                                 │
+│    334 │   │   │   response.outputs[0].result, response.outputs[0].data_form │
+│                                                                              │
+│ /opt/arpagon/uv/tools/modal/lib/python3.14/site-packages/modal/_utils/functi │
+│ on_utils.py:550 in _process_result                                           │
+│                                                                              │
+│   549 │   │                                                                  │
+│ ❱ 550 │   │   raise RemoteError(result.exception)                            │
+│   551                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RemoteError: Input failed with an exception that was too large: 
+RuntimeError('Failed to load the processor. If the processor is a custom 
+processor not yet available in the HuggingFace transformers library, consider 
+setting `trust_remote_code=True` in LLM or using the `--trust-remote-code` flag 
+in the CLI.')...

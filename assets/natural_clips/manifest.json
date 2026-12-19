@@ -1,0 +1,49 @@
+{
+  "clips": [
+    {
+      "case_id": "real_bus_highway",
+      "short_label": "Highway Bus (Real)",
+      "video_file": "real_bus_highway.mp4",
+      "masked_video_file": "real_bus_highway_masked.mp4",
+      "duration": 3.2,
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source_credit": "Wikimedia Commons — File:Changing lanes in Gothenburg ubt.ogv by © 2009 Tomasz Sienicki (tsca), CC BY 3.0 (trimmed excerpt & frozen-keyframe adaptation under CC BY 3.0)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Changing_lanes_in_Gothenburg_ubt.ogv",
+      "category": "Natural Real-World \u00b7 Direction & Scale",
+      "target_object": "white tour bus",
+      "question": "How does the large white bus on the left carriageway move relative to the fixed overpass camera?\nA. Moving away toward the top-right (receding)\nB. Moving toward the bottom-left and growing larger (SW, approaching)\nC. Moving horizontally left to right across the highway\nD. Parked stationary on the shoulder",
+      "gt_answer": "B"
+    },
+    {
+      "case_id": "real_park_walk",
+      "short_label": "Park Walkers (Real)",
+      "video_file": "real_park_walk.mp4",
+      "masked_video_file": "real_park_walk_masked.mp4",
+      "duration": 4.0,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_credit": "Wikimedia Commons — File:Pro dog walker - Tokyo - 2024 Nov 1.webm by Nesnad, CC BY-SA 4.0 (trimmed excerpt & frozen-keyframe Motion-Masked adaptation shared under CC BY-SA 4.0)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pro_dog_walker_-_Tokyo_-_2024_Nov_1.webm",
+      "category": "Natural Real-World \u00b7 Multi-Object Depth",
+      "target_object": "dog walker & approaching man",
+      "question": "How are the dog walker in the white tank top and the pedestrian in the dark grey jacket on the right moving?\nA. Both are walking away from the camera together\nB. Both are walking toward the camera together\nC. The dog walker walks away (receding) while the pedestrian on the right walks toward the camera (approaching)\nD. Both remain standing stationary on the path",
+      "gt_answer": "C"
+    },
+    {
+      "case_id": "real_beach_soccer",
+      "short_label": "Beach Soccer (CC0)",
+      "video_file": "real_beach_soccer.mp4",
+      "masked_video_file": "real_beach_soccer_masked.mp4",
+      "duration": 3.0,
+      "license": "CC0 1.0 Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_credit": "Wikimedia Commons — FIFA Beach Soccer World Cup 2021 Match 31 by Voltmetro, CC0 1.0 Public Domain (trimmed excerpt & frozen-keyframe adaptation)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2021-08-29_-_FIFA_Beach_Soccer_World_Cup_-_Match_31_-_Switzerland_v_Senegal_-_No%C3%ABl_Ott_scores_a_penalty_kick.webm",
+      "category": "Natural Real-World \u00b7 Fast Sports Action",
+      "target_object": "player #10 in red & orange ball",
+      "question": "What motion happens when the player in the red jersey takes the kick?\nA. The player runs leftward away from the ball without kicking it\nB. The player runs rightward (East) and kicks the orange ball toward the upper-right goal (NE)\nC. The goalkeeper runs rightward away from the goal before the kick\nD. The ball stays stationary on the sand throughout the clip",
+      "gt_answer": "B"
+    }
+  ]
+}

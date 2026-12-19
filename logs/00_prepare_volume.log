@@ -1,0 +1,310 @@
+✓ Initialized. View run at 
+https://modal.com/apps/modal-workspace/main/ap-BHbgXv6ih3JlkftlPKwnBy
+Building image im-JHB2FGwc9Vdwj4XcBuKn3z
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install hf_transfer==0.1.9 hf_xet==1.1.10 huggingface_hub==0.34.4
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting hf_transfer==0.1.9
+  Downloading http://pypi-mirror.modal.local:5555/simple/hf-transfer/hf_transfer-0.1.9-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting hf_xet==1.1.10
+  Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.1.10-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.7 kB)
+Collecting huggingface_hub==0.34.4
+  Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-0.34.4-py3-none-any.whl.metadata (14 kB)
+Collecting filelock (from huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/filelock/filelock-4.5.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting packaging>=20.9 (from huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting requests (from huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions>=3.7.4.3 (from huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting charset_normalizer<4,>=2 (from requests->huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->huggingface_hub==0.34.4)
+  Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/hf-transfer/hf_transfer-0.1.9-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 264.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.1.10-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 147.7 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-0.34.4-py3-none-any.whl (561 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 561.5/561.5 kB 552.7 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl (140 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 390.8 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/filelock/filelock-4.5.3-py3-none-any.whl (249 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.22-py3-none-any.whl (70 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.11.20-py3-none-any.whl (127 kB)
+Installing collected packages: urllib3, typing-extensions, tqdm, pyyaml, packaging, idna, hf_xet, hf_transfer, fsspec, filelock, charset_normalizer, certifi, requests, huggingface_hub
+
+Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 filelock-4.5.3 fsspec-2026.9.0 hf_transfer-0.1.9 hf_xet-1.1.10 huggingface_hub-0.34.4 idna-3.22 packaging-26.4 pyyaml-6.0.4 requests-2.34.2 tqdm-4.70.1 typing-extensions-4.16.0 urllib3-2.8.0
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 766.68ms
+
+Built image im-JHB2FGwc9Vdwj4XcBuKn3z in 5.75s
+
+
+Building image im-fFhAypugPZtTTGEm7AoxH4
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HUB_ENABLE_HF_TRANSFER=1
+
+=> Step 2: ENV HF_HUB_DISABLE_TELEMETRY=1
+Saving image...
+Image saved, took 461.60ms
+
+Built image im-fFhAypugPZtTTGEm7AoxH4 in 1.28s
+
+
+✓ Created objects.
+├── 🔨 Created mount 
+│   /home/user/Workspace/arpagon/motion
+│   -o-2603-18856/modal_app/prepare_data.py
+├── 🔨 Created function prepare_motionbench_dev.
+└── 🔨 Created function prepare_models.
+[prepare] Downloading baseline marinero4972/Open-o3-Video@71ca64289ee1b4ee4cfbe76ea9140af1a5f5bdac -> /vol/models/open-o3-video
+[prepare] Downloaded metadata: /vol/datasets/motionbench/MotionBench/video_info.meta.jsonl
+[prepare] DEV QA count=4018, unique DEV videos=2706, missing_in_repo=0
+[prepare] Need to download 2706/2706 DEV videos...
+[prepare] Downloaded 250/2706 videos (0.21 GB, 28.7s)
+[prepare] Baseline committed (116.8s)
+[prepare] Downloading MCoT checkpoints bishoygaloaa/motion-o@a68127758811e1f572c15cab9c611e90accd5a05 (['README.md', 'open-o3-mcot/*', 'open-o3-mcot-no-vg/*']) -> /vol/models/motion-o
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e0d9c7-d9c7-4633-962a-99d5cc77ce61_5_10.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/ddcc795e-06f7-4fa9-a8d5-c7bad53c34cf_6_14.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dcfb3afb-b342-4e0f-a500-51148b516561_12_13.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e9a16f-db92-4edc-9b4f-15dbe145419f_0_2.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dcfb3afb-b342-4e0f-a500-51148b516561_17_29.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dde94d45-fd4f-438e-8067-ac5f0740fe42_11_31.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e10c8d6b-7e02-4f31-9cc9-492fe5a466a0_2_7.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e10c8d6b-7e02-4f31-9cc9-492fe5a466a0_5_6.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e1276683-3d00-4d31-942b-746ae1db3d31_0_7.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dda6079f-0c1a-4eed-ae93-886906e92030_195_201.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e131a3d0-feaa-4e0c-a8f6-024b60aeb017_57_61.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de1d72af-073d-4f12-ae36-e8e304fe1cfd_2_4.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de6ca1ba-1ce2-409b-8b55-5a008e020af1_3_11.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de88b582-9292-4276-b0d4-f7f79470c2d1_27_30.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/def8ba1a-026d-4cbf-abef-17c740883c4c_73_74.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/df1480f8-7b20-4f32-9ffc-383b20a4e857_22_25.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/df233c2c-093f-4968-a79b-2bd8cbef418c_0_2.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/defeb88a-83fa-4a1b-8d49-c0946a5c4171_5_7.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dfdfd5cc-6642-4c96-9418-3436b7ae3cfd_12_35.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dfdb0193-5db6-40ba-812e-3444b9f3885f_13_15.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e01241b9-21ad-4713-a364-6ab57bf9e9c6_7_8.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e04d980d-de8a-4aee-911d-3d0e5b05c9ac_10_13.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e0d9c7-d9c7-4633-962a-99d5cc77ce61_5_10.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/ddcc795e-06f7-4fa9-a8d5-c7bad53c34cf_6_14.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dcfb3afb-b342-4e0f-a500-51148b516561_12_13.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0643b7d-8310-44e5-9a06-a75630cb858e_16_18.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e9a16f-db92-4edc-9b4f-15dbe145419f_0_2.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dcfb3afb-b342-4e0f-a500-51148b516561_17_29.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dde94d45-fd4f-438e-8067-ac5f0740fe42_11_31.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e10c8d6b-7e02-4f31-9cc9-492fe5a466a0_2_7.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e10c8d6b-7e02-4f31-9cc9-492fe5a466a0_5_6.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e0bfde-5286-494f-8bf6-554263f767ed_57_78.mp4
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e1276683-3d00-4d31-942b-746ae1db3d31_0_7.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dda6079f-0c1a-4eed-ae93-886906e92030_195_201.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e131a3d0-feaa-4e0c-a8f6-024b60aeb017_57_61.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de1d72af-073d-4f12-ae36-e8e304fe1cfd_2_4.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de6ca1ba-1ce2-409b-8b55-5a008e020af1_3_11.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de88b582-9292-4276-b0d4-f7f79470c2d1_27_30.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/def8ba1a-026d-4cbf-abef-17c740883c4c_73_74.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/df1480f8-7b20-4f32-9ffc-383b20a4e857_22_25.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/df233c2c-093f-4968-a79b-2bd8cbef418c_0_2.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/defeb88a-83fa-4a1b-8d49-c0946a5c4171_5_7.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dfdb0193-5db6-40ba-812e-3444b9f3885f_13_15.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dfdfd5cc-6642-4c96-9418-3436b7ae3cfd_12_35.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e04d980d-de8a-4aee-911d-3d0e5b05c9ac_10_13.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e01241b9-21ad-4713-a364-6ab57bf9e9c6_7_8.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0643b7d-8310-44e5-9a06-a75630cb858e_16_18.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e0bfde-5286-494f-8bf6-554263f767ed_57_78.mp4
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e0d9c7-d9c7-4633-962a-99d5cc77ce61_5_10.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/ddcc795e-06f7-4fa9-a8d5-c7bad53c34cf_6_14.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dcfb3afb-b342-4e0f-a500-51148b516561_12_13.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e9a16f-db92-4edc-9b4f-15dbe145419f_0_2.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dcfb3afb-b342-4e0f-a500-51148b516561_17_29.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dde94d45-fd4f-438e-8067-ac5f0740fe42_11_31.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e10c8d6b-7e02-4f31-9cc9-492fe5a466a0_2_7.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e10c8d6b-7e02-4f31-9cc9-492fe5a466a0_5_6.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e1276683-3d00-4d31-942b-746ae1db3d31_0_7.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dda6079f-0c1a-4eed-ae93-886906e92030_195_201.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e131a3d0-feaa-4e0c-a8f6-024b60aeb017_57_61.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de1d72af-073d-4f12-ae36-e8e304fe1cfd_2_4.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de6ca1ba-1ce2-409b-8b55-5a008e020af1_3_11.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de88b582-9292-4276-b0d4-f7f79470c2d1_27_30.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/def8ba1a-026d-4cbf-abef-17c740883c4c_73_74.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/df1480f8-7b20-4f32-9ffc-383b20a4e857_22_25.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/df233c2c-093f-4968-a79b-2bd8cbef418c_0_2.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/defeb88a-83fa-4a1b-8d49-c0946a5c4171_5_7.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dfdfd5cc-6642-4c96-9418-3436b7ae3cfd_12_35.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dfdb0193-5db6-40ba-812e-3444b9f3885f_13_15.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e01241b9-21ad-4713-a364-6ab57bf9e9c6_7_8.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e04d980d-de8a-4aee-911d-3d0e5b05c9ac_10_13.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0643b7d-8310-44e5-9a06-a75630cb858e_16_18.mp4
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e0bfde-5286-494f-8bf6-554263f767ed_57_78.mp4
+Retrying in 4s [Retry 3/5].
+[prepare] Committed models manifest: {
+  "baseline": {
+    "repo": "marinero4972/Open-o3-Video",
+    "revision": "71ca64289ee1b4ee4cfbe76ea9140af1a5f5bdac",
+    "path": "/vol/models/open-o3-video",
+    "size_gb": 16.6,
+    "has_config": true
+  },
+  "open_o3_mcot_no_vg": {
+    "repo": "bishoygaloaa/motion-o",
+    "revision": "a68127758811e1f572c15cab9c611e90accd5a05",
+    "subfolder": "open-o3-mcot-no-vg",
+    "path": "/vol/models/motion-o/open-o3-mcot-no-vg",
+    "size_gb": 16.596,
+    "has_config": true
+  },
+  "open_o3_mcot": {
+    "repo": "bishoygaloaa/motion-o",
+    "revision": "a68127758811e1f572c15cab9c611e90accd5a05",
+    "subfolder": "open-o3-mcot",
+    "path": "/vol/models/motion-o/open-o3-mcot",
+    "size_gb": 16.596,
+    "has_config": true
+  },
+  "elapsed_sec": 276.0
+}
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e0d9c7-d9c7-4633-962a-99d5cc77ce61_5_10.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/ddcc795e-06f7-4fa9-a8d5-c7bad53c34cf_6_14.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dcfb3afb-b342-4e0f-a500-51148b516561_12_13.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e9a16f-db92-4edc-9b4f-15dbe145419f_0_2.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dcfb3afb-b342-4e0f-a500-51148b516561_17_29.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dde94d45-fd4f-438e-8067-ac5f0740fe42_11_31.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e10c8d6b-7e02-4f31-9cc9-492fe5a466a0_2_7.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e10c8d6b-7e02-4f31-9cc9-492fe5a466a0_5_6.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e1276683-3d00-4d31-942b-746ae1db3d31_0_7.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dda6079f-0c1a-4eed-ae93-886906e92030_195_201.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e131a3d0-feaa-4e0c-a8f6-024b60aeb017_57_61.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de1d72af-073d-4f12-ae36-e8e304fe1cfd_2_4.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de6ca1ba-1ce2-409b-8b55-5a008e020af1_3_11.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/de88b582-9292-4276-b0d4-f7f79470c2d1_27_30.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/def8ba1a-026d-4cbf-abef-17c740883c4c_73_74.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/df1480f8-7b20-4f32-9ffc-383b20a4e857_22_25.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/df233c2c-093f-4968-a79b-2bd8cbef418c_0_2.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/defeb88a-83fa-4a1b-8d49-c0946a5c4171_5_7.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dfdb0193-5db6-40ba-812e-3444b9f3885f_13_15.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/dfdfd5cc-6642-4c96-9418-3436b7ae3cfd_12_35.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e01241b9-21ad-4713-a364-6ab57bf9e9c6_7_8.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e04d980d-de8a-4aee-911d-3d0e5b05c9ac_10_13.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0643b7d-8310-44e5-9a06-a75630cb858e_16_18.mp4
+Retrying in 8s [Retry 4/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/zai-org/MotionBench/resolve/f099db892172a015c489507c9abe56b036d960ef/MotionBench/public-dataset/e0e0bfde-5286-494f-8bf6-554263f767ed_57_78.mp4
+Retrying in 8s [Retry 4/5].

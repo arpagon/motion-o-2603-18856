@@ -1,0 +1,22 @@
+✓ Initialized. View run at 
+https://modal.com/apps/modal-workspace/main/ap-nsg8FeBZeFqrpE9lJ7D6NN
+✓ Created objects.
+├── 🔨 Created mount 
+│   /home/user/Workspace/arpagon/motion
+│   -o-2603-18856/modal_app/eval_motionbench_modal.py
+├── 🔨 Created function check_env.
+├── 🔨 Created function run_arm_shard.
+├── 🔨 Created function build_stratified_uids.
+└── 🔨 Created function fetch_run_artifacts.
+[local] Container env verified: {
+  "torch": "2.14.0+cu130",
+  "vllm": "0.35.0",
+  "transformers": "5.25.1",
+  "av": "19.1.0",
+  "qwen_vl_utils": "/usr/local/lib/python3.12/site-packages/qwen_vl_utils/__init__.py",
+  "pip_freeze_lines": 209
+}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/modal-workspace/main/ap-nsg8FeBZeFqrpE9lJ7D6NN

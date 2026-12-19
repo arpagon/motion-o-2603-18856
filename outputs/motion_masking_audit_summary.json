@@ -1,0 +1,54 @@
+{
+  "open_o3_video": {
+    "valid_n": 116,
+    "real_acc_120": 50.0,
+    "masked_acc_120": 50.83,
+    "answer_unchanged_under_mask": "88/116 (75.9%)",
+    "motion_dir_seq_unchanged": "0/0",
+    "real_dirs": {},
+    "mask_dirs": {},
+    "nonstat_real_clips": 0,
+    "nonstat_persisted_under_mask": 0
+  },
+  "open_o3_mcot_no_vg": {
+    "valid_n": 116,
+    "real_acc_120": 50.83,
+    "masked_acc_120": 55.0,
+    "answer_unchanged_under_mask": "87/116 (75.0%)",
+    "motion_dir_seq_unchanged": "33/79",
+    "real_dirs": {
+      "STAT": 156,
+      "E": 4,
+      "W": 10,
+      "SW": 1
+    },
+    "mask_dirs": {
+      "STAT": 156,
+      "W": 3,
+      "E": 5
+    },
+    "nonstat_real_clips": 10,
+    "nonstat_persisted_under_mask": 2
+  },
+  "open_o3_mcot": {
+    "valid_n": 116,
+    "real_acc_120": 50.0,
+    "masked_acc_120": 54.17,
+    "answer_unchanged_under_mask": "85/116 (73.3%)",
+    "motion_dir_seq_unchanged": "36/82",
+    "real_dirs": {
+      "STAT": 148,
+      "SE": 2,
+      "E": 4,
+      "W": 9,
+      "SW": 1
+    },
+    "mask_dirs": {
+      "STAT": 153,
+      "W": 3,
+      "E": 3
+    },
+    "nonstat_real_clips": 9,
+    "nonstat_persisted_under_mask": 1
+  }
+}

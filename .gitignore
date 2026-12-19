@@ -1,0 +1,71 @@
+# Dependencies and build outputs
+node_modules/
+.next/
+dist/
+build/
+
+# Python environments and bytecode
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local config and secrets
+.env
+*.env
+.secrets/
+
+# Logs, caches, and temporary files
+*.log
+!logs/*.log
+*.bundle
+.cache/
+tmp/
+temp/
+
+# Heavy artifact directories, usually symlinked to cold storage or kept on Modal Volumes
+video/
+videos/
+frames/
+images/
+datasets/
+models/
+checkpoints/
+weights/
+cache/videos/
+outputs/heavy/
+
+# Large generated outputs, model artifacts, and local databases
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.m2ts
+*.mpg
+*.mpeg
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+
+# Tool-specific caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Intermediate demo build & browser screenshots
+assets/demo_build/
+assets/captures/
+outputs/full_mode_a_f16/
+outputs/mode_b_masked_120/
+outputs/pilot120_mode_a_f16/
+outputs/pilot120_mode_a_f64/
+outputs/pilot120_mode_b_f16/
+outputs/smoke_v3/
+outputs/verify_clean_60/

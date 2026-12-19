@@ -1,0 +1,213 @@
+{
+  "clips": [
+    {
+      "case_id": "real_bus_highway",
+      "short_label": "Highway Bus (Real)",
+      "video_file": "real_bus_highway.mp4",
+      "masked_video_file": "real_bus_highway_masked.mp4",
+      "duration": 3.2,
+      "license": "CC BY 3.0",
+      "source_credit": "Wikimedia Commons \u2014 File:Changing lanes in Gothenburg ubt.ogv by \u00a9 2009 Tomasz Sienicki (tsca), CC BY 3.0 (trimmed excerpt & frozen-keyframe adaptation under CC BY 3.0)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Changing_lanes_in_Gothenburg_ubt.ogv",
+      "category": "Natural Real-World \u00b7 Direction & Scale",
+      "target_object": "white tour bus",
+      "question": "How does the large white bus on the left carriageway move relative to the fixed overpass camera?\nA. Moving away toward the top-right (receding)\nB. Moving toward the bottom-left and growing larger (SW, approaching)\nC. Moving horizontally left to right across the highway\nD. Parked stationary on the shoulder",
+      "gt_answer": "B",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "case_id": "real_park_walk",
+      "short_label": "Park Walkers (Real)",
+      "video_file": "real_park_walk.mp4",
+      "masked_video_file": "real_park_walk_masked.mp4",
+      "duration": 4.0,
+      "license": "CC BY-SA 4.0",
+      "source_credit": "Wikimedia Commons \u2014 File:Pro dog walker - Tokyo - 2024 Nov 1.webm by Nesnad, CC BY-SA 4.0 (trimmed excerpt & frozen-keyframe Motion-Masked adaptation shared under CC BY-SA 4.0)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pro_dog_walker_-_Tokyo_-_2024_Nov_1.webm",
+      "category": "Natural Real-World \u00b7 Multi-Object Depth",
+      "target_object": "dog walker & approaching man",
+      "question": "How are the dog walker in the white tank top and the pedestrian in the dark grey jacket on the right moving?\nA. Both are walking away from the camera together\nB. Both are walking toward the camera together\nC. The dog walker walks away (receding) while the pedestrian on the right walks toward the camera (approaching)\nD. Both remain standing stationary on the path",
+      "gt_answer": "C",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "case_id": "real_beach_soccer",
+      "short_label": "Beach Soccer (CC0)",
+      "video_file": "real_beach_soccer.mp4",
+      "masked_video_file": "real_beach_soccer_masked.mp4",
+      "duration": 3.0,
+      "license": "CC0 1.0 Public Domain",
+      "source_credit": "Wikimedia Commons \u2014 FIFA Beach Soccer World Cup 2021 Match 31 by Voltmetro, CC0 1.0 Public Domain (trimmed excerpt & frozen-keyframe adaptation)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2021-08-29_-_FIFA_Beach_Soccer_World_Cup_-_Match_31_-_Switzerland_v_Senegal_-_No%C3%ABl_Ott_scores_a_penalty_kick.webm",
+      "category": "Natural Real-World \u00b7 Fast Sports Action",
+      "target_object": "player #10 in red & orange ball",
+      "question": "What motion happens when the player in the red jersey takes the kick?\nA. The player runs leftward away from the ball without kicking it\nB. The player runs rightward (East) and kicks the orange ball toward the upper-right goal (NE)\nC. The goalkeeper runs rightward away from the goal before the kick\nD. The ball stays stationary on the sand throughout the clip",
+      "gt_answer": "B",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "evaluations": [
+    {
+      "arm_key": "open_o3_video",
+      "case_id": "real_bus_highway",
+      "mode": "real",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a <obj>bus</obj><box>[102,264,239,358]</box>at<t>0.0</t>s entering the frame from the left side of the highway. As time progresses, the <obj>bus</obj><box>[102,264,239,358]</box>at<t>1.0</t>s moves steadily towards the bottom-left corner of the screen. By <t>2.0</t>s, the <obj>bus</obj><box>[102,264,239,358]</box>at<t>2.0</t>s has moved significantly closer to the camera, and its size appears larger due to the perspective. This confirms that the bus is moving towards the bottom-left and getting larger as it approaches. The motion can be described as <motion obj=\"bus\" dir=\"SW\" speed=\"moderate\" scale=\"approaching\"/>.</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_video",
+      "case_id": "real_bus_highway",
+      "mode": "motion_masked",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a <obj>bus</obj><box>[204,259,286,323]</box>at<t>1.0</t>s entering the frame from the left side of the highway. As time progresses, the <obj>bus</obj><box>[204,259,286,323]</box>at<t>7.0</t>s moves steadily towards the bottom-left corner of the screen. By <t>13.0</t>s, the <obj>bus</obj><box>[204,259,286,323]</box>at<t>13.0</t>s has almost reached the bottom-left edge of the frame. Throughout this movement, the <obj>bus</obj><box>[204,259,286,323]</box>at<t>13.0</t>s remains parallel to the road's edge, indicating it is moving horizontally. The camera itself is stationary, as evidenced by the consistent background and the bus's relative size change.</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_video",
+      "case_id": "real_park_walk",
+      "mode": "real",
+      "gt_answer": "C",
+      "pred": "",
+      "correct": 0,
+      "raw_output": "<think>The video shows a <obj>dog walker</obj><box>[172,90,340,315]</box>at<t>0.0</t>s walking down a path with numerous dogs on leashes. To the right, a <obj>pedestrian</obj><box>[368,126,476,315]</box>at<t>0.0</t>s is also present. As time progresses, the <obj>dog walker</obj><box>[172,90,340,315]</box>at<t>1.0</t>s continues to walk forward along the path, and the <obj>pedestrian</obj><box>[368,126,476,315]</box>at<t>1.0</t>s moves towards the camera. By <t>2.0</t>s, both the <obj>dog walker</obj><box>[172,90,340,315]</box>at<t>2.0</t>s and the <obj>pedestrian</obj><box>[368,126,476,315]</box>at<t>2.0</t>s are clearly seen moving in opposite directions. The <obj>dog walker</obj><box>[172,90,340,315]</box>at<t>2.0</t>s is moving away from the camera's viewpoint, while the <obj>pedestrian</obj><box>[368,126,47"
+    },
+    {
+      "arm_key": "open_o3_video",
+      "case_id": "real_park_walk",
+      "mode": "motion_masked",
+      "gt_answer": "C",
+      "pred": "C",
+      "correct": 1,
+      "raw_output": "<think>The video shows a <obj>dog walker</obj><box>[134,45,260,327]</box>at<t>0.0</t>s holding multiple leashes and walking down a path. A <obj>pedestrian</obj><box>[490,218,576,336]</box>at<t>0.0</t>s is seen on the right side of the path wearing a dark grey jacket. As time progresses, the <obj>dog walker</obj><box>[134,45,260,327]</box>at<t>1.0</t>s continues to walk forward along the path. The <obj>pedestrian</obj><box>[490,218,576,336]</box>at<t>1.0</t>s also moves forward, approaching the camera. By <t>2.0</t>s, both the <obj>dog walker</obj><box>[134,45,260,327]</box>at<t>2.0</t>s and the <obj>pedestrian</obj><box>[490,218,576,336]</box>at<t>2.0</t>s are clearly moving towards the viewer. The <motion obj=\"dog walker\" dir=\"NE\" speed=\"moderate\" scale=\"approaching\"/> and <motion obj=\"pedestrian\" dir=\"NE\" speed=\"moderate\" scale=\"approaching\"/> confirm their movement trajectories.</think>\n<answer>C</answer>"
+    },
+    {
+      "arm_key": "open_o3_video",
+      "case_id": "real_beach_soccer",
+      "mode": "real",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a player in a red jersey taking a shot at the goal. At the beginning of the sequence, the <obj>player in red</obj><box>[109,213,185,340]</box>at<t>0.0</t>s is seen running towards the ball. As he approaches, the <obj>player in red</obj><box>[109,213,185,340]</box>at<t>0.5</t>s kicks the orange ball. Immediately after the kick, the <obj>player in red</obj><box>[109,213,185,340]</box>at<t>1.0</t>s is observed running to his right (east). The ball's trajectory is towards the upper-right corner of the goal, indicating a kick towards the NE direction. This confirms that the player runs rightward and kicks the ball.</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_video",
+      "case_id": "real_beach_soccer",
+      "mode": "motion_masked",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a beach soccer match. A player in a red jersey with the number 10 is seen running towards the ball. At <t>2.5</t>s, the <obj>player in red</obj><box>[134,218,206,332]</box>at<t>2.5</t>s is positioned near the ball and begins to run. By <t>3.5</t>s, the <obj>player in red</obj><box>[113,218,197,332]</box>at<t>3.5</t>s has kicked the orange ball. The ball's trajectory is towards the upper-right corner of the goal. The goalkeeper, wearing black, is seen diving to the left to make a save. This confirms that the player in red runs rightward (East) and kicks the ball towards the upper-right goal (NE).</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot_no_vg",
+      "case_id": "real_bus_highway",
+      "mode": "real",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a large white bus moving along the highway. At the beginning of the clip, the <obj>bus</obj><box>[273,68,309,105]</box>at<t>0.0</t>s is visible on the left side of the frame, traveling towards the right. As time progresses, the  <obj>bus</obj><box>[101,244,273,361]</box>at<t>1.0</t>s<obj>bus</obj><box>[101,244,273,361]</box>at<t>2.0</t>s<motion obj=\"bus\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> continues its journey down the road, and by <t>3.0</t>s, it has moved further into the center of the frame before exiting the view. This consistent movement from the left to the right indicates that the bus is moving horizontally across the highway.</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot_no_vg",
+      "case_id": "real_bus_highway",
+      "mode": "motion_masked",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a large white bus moving along the highway. At the beginning of the clip, the <obj>bus</obj><box>[273,69,308,104]</box>at<t>0.0</t>s is visible on the left side of the screen, traveling towards the right. As time progresses, the  <obj>bus</obj><box>[275,69,308,104]</box>at<t>1.0</t>s<obj>bus</obj><box>[273,69,308,104]</box>at<t>2.0</t>s<motion obj=\"bus\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> continues its journey down the road, getting smaller as it moves further away from the camera's position. By the end of the segment, the  <obj>bus</obj><box>[273,69,308,104]</box>at<t>3.0</t>s<motion obj=\"bus\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> has moved significantly to the right and is much smaller in the frame, confirming it is receding from the camera.</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot_no_vg",
+      "case_id": "real_park_walk",
+      "mode": "real",
+      "gt_answer": "C",
+      "pred": "C",
+      "correct": 1,
+      "raw_output": "<think>The video shows a <obj>dog walker</obj><box>[143,20,256,277]</box>at<t>0.0</t>s wearing a white tank top and holding multiple leashes, walking down a path. As the scene progresses, the  <obj>dog walker</obj><box>[143,20,256,277]</box>at<t>1.0</t>s<obj>dog walker</obj><box>[143,20,256,277]</box>at<t>2.0</t>s<motion obj=\"dog walker\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> continues to walk forward. On the right side of the path, a <obj>pedestrian</obj><box>[382,129,448,286]</box>at<t>0.0</t>s is seen walking towards the camera. By <t>2.0</t>s, the <obj>pedestrian</obj><box>[382,129,448,286]</box>at<t>2.0</t>s<motion obj=\"pedestrian\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> has moved closer to the camera, confirming that they are approaching. Therefore, the dog walker is walking away (receding), and the pedestrian on the right is walking toward the camera (approaching).</think>\n<answer>C</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot_no_vg",
+      "case_id": "real_park_walk",
+      "mode": "motion_masked",
+      "gt_answer": "C",
+      "pred": "C",
+      "correct": 1,
+      "raw_output": "<think>The video shows two distinct movements. The <obj>dog walker</obj><box>[134,45,260,328]</box>at<t>1.9</t>s is seen from behind, holding multiple leashes and walking forward along the path. As time progresses, the  <obj>dog walker</obj><box>[134,45,260,328]</box>at<t>3.7</t>s<obj>dog walker</obj><box>[134,45,260,328]</box>at<t>5.8</t>s<motion obj=\"dog walker\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> continues to move forward, maintaining her position as she walks down the road. On the other hand, the <obj>pedestrian</obj><box>[500,218,579,336]</box>at<t>1.9</t>s is initially visible on the right side of the frame, walking towards the camera. By <t>5.8</t>s, the  <obj>pedestrian</obj><box>[500,218,579,336]</box>at<t>5.8</t>s<motion obj=\"pedestrian\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> has moved closer to the center of the frame, continuing his approach. This confirms that the dog walker is walking away from the camera while the pedestrian on the right is walking toward the camera.</think>\n<answer>C</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot_no_vg",
+      "case_id": "real_beach_soccer",
+      "mode": "real",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a player in a red jersey taking a free kick. At the start of the action, the <obj>player in red jersey</obj><box>[109,218,176,344]</box>at<t>0.5</t>s is positioned to take the kick. As he executes the kick, the <obj>player in red jersey</obj><box>[109,218,176,344]</box>at<t>2.5</t>s<motion obj=\"player in red jersey\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> is seen running towards the right side of the frame while striking the orange ball. The ball's trajectory is towards the upper-right corner of the goal. This confirms that the player runs rightward and kicks the ball towards the goal.</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot_no_vg",
+      "case_id": "real_beach_soccer",
+      "mode": "motion_masked",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a beach soccer match. A player in a red jersey, wearing number 10, is preparing to take a kick. At <t>2.5</t>s, the <obj>player in red jersey</obj><box>[134,218,197,315]</box>at<t>2.5</t>s<motion obj=\"player in red jersey\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> is seen running towards the ball. By <t>6.5</t>s, the <obj>player in red jersey</obj><box>[130,218,193,315]</box>at<t>6.5</t>s has kicked the orange ball, which is now in mid-air heading towards the goal. The ball's trajectory is clearly towards the upper-right corner of the frame, indicating an East-Northeast direction relative to the player's initial position. This confirms that the player ran rightward (East) and kicked the ball towards the upper-right goal (NE).</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot",
+      "case_id": "real_bus_highway",
+      "mode": "real",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a large white bus moving along the highway. At the beginning of the clip, the <obj>bus</obj><box>[273,68,309,105]</box>at<t>0.0</t>s is visible on the left side of the frame, traveling towards the right. As time progresses, the  <obj>bus</obj><box>[101,244,230,361]</box>at<t>1.0</t>s<obj>bus</obj><box>[101,244,230,361]</box>at<t>2.0</t>s<motion obj=\"bus\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> continues its journey down the road, and by <t>3.0</t>s, it has moved further into the center of the frame. This consistent movement from the left to the right indicates that the bus is moving horizontally across the highway. It is not moving away, nor is it parked.</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot",
+      "case_id": "real_bus_highway",
+      "mode": "motion_masked",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a large white bus moving along the highway. At the beginning, the <obj>bus</obj><box>[273,69,308,104]</box>at<t>0.0</t>s is visible on the left side of the screen, traveling towards the right. As time progresses, the  <obj>bus</obj><box>[275,69,308,104]</box>at<t>1.0</t>s<obj>bus</obj><box>[273,69,308,104]</box>at<t>2.0</t>s<motion obj=\"bus\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> continues its journey down the road, getting smaller as it moves further away from the camera's position. By <t>3.0</t>s, the <obj>bus</obj><box>[273,69,308,104]</box>at<t>3.0</t>s<motion obj=\"bus\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> has moved significantly to the right and is much smaller in the frame, confirming it is receding into the distance.</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot",
+      "case_id": "real_park_walk",
+      "mode": "real",
+      "gt_answer": "C",
+      "pred": "C",
+      "correct": 1,
+      "raw_output": "<think>The video shows a <obj>dog walker</obj><box>[143,20,256,277]</box>at<t>0.0</t>s wearing a white tank top, walking down a path with multiple dogs on leashes. As the scene progresses, the  <obj>dog walker</obj><box>[143,20,256,277]</box>at<t>1.0</t>s<obj>dog walker</obj><box>[143,20,256,277]</box>at<t>2.0</t>s<motion obj=\"dog walker\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> continues to move forward along the path. On the right side, a <obj>pedestrian</obj><box>[382,129,448,286]</box>at<t>0.0</t>s is seen walking towards the camera. By <t>2.0</t>s, this <obj>pedestrian</obj><box>[382,129,448,286]</box>at<t>2.0</t>s<motion obj=\"pedestrian\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> has moved closer to the camera's position, confirming their approach. Therefore, the dog walker is walking away (receding), and the pedestrian on the right is walking toward the camera (approaching).</think>\n<answer>C</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot",
+      "case_id": "real_park_walk",
+      "mode": "motion_masked",
+      "gt_answer": "C",
+      "pred": "C",
+      "correct": 1,
+      "raw_output": "<think>The video shows two distinct movements. The <obj>dog walker</obj><box>[134,45,260,328]</box>at<t>1.9</t>s is seen from behind, holding multiple leashes and walking forward along the path. As time progresses, the  <obj>dog walker</obj><box>[134,45,260,328]</box>at<t>3.7</t>s<obj>dog walker</obj><box>[134,45,260,328]</box>at<t>5.8</t>s<motion obj=\"dog walker\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> continues to move forward, maintaining her position as she walks down the road. On the other hand, the <obj>pedestrian</obj><box>[500,218,576,336]</box>at<t>1.9</t>s is initially visible on the right side of the frame, walking towards the camera. By <t>5.8</t>s, the  <obj>pedestrian</obj><box>[500,218,576,336]</box>at<t>5.8</t>s<motion obj=\"pedestrian\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> has moved closer to the center of the frame, continuing his approach. This confirms that the dog walker is walking away from the camera while the pedestrian on the right is walking toward the camera.</think>\n<answer>C</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot",
+      "case_id": "real_beach_soccer",
+      "mode": "real",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a player in a red jersey taking a free kick. At the beginning of the clip, the <obj>player in red jersey</obj><box>[109,218,176,344]</box>at<t>0.5</t>s is positioned to take the shot. He then runs forward, and by <t>2.5</t>s, the <obj>player in red jersey</obj><box>[109,218,176,344]</box>at<t>2.5</t>s<motion obj=\"player in red jersey\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> has kicked the orange ball. Immediately after the kick, the <obj>player in red jersey</obj><box>[109,218,176,344]</box>at<t>3.5</t>s<motion obj=\"player in red jersey\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> is seen running towards the right side of the frame, which corresponds to the East direction. The ball's trajectory is towards the upper-right corner of the goal, indicating a kick towards the NE. This confirms that the player runs rightward and kicks the ball.</think>\n<answer>B</answer>"
+    },
+    {
+      "arm_key": "open_o3_mcot",
+      "case_id": "real_beach_soccer",
+      "mode": "motion_masked",
+      "gt_answer": "B",
+      "pred": "B",
+      "correct": 1,
+      "raw_output": "<think>The video shows a player in a red jersey taking a penalty kick. At the start of the action, the <obj>player in red jersey</obj><box>[109,243,176,336]</box>at<t>0.5</t>s is positioned to take the shot. As he runs up to the ball, the <obj>player in red jersey</obj><box>[109,243,176,336]</box>at<t>2.5</t>s<motion obj=\"player in red jersey\" dir=\"STAT\" speed=\"stationary\" scale=\"stable\"/> is seen running forward towards the ball. He then kicks the orange ball, which is visible in mid-air heading towards the goal. The ball's trajectory indicates it is moving towards the upper-right corner of the frame, corresponding to the NE direction relative to the player's initial position. This confirms that the player runs rightward (East) and kicks the ball towards the upper-right goal.</think>\n<answer>B</answer>"
+    }
+  ]
+}

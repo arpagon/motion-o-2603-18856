@@ -1,0 +1,69 @@
+Motion-o (arXiv:2603.18856) · X.com explainer film · narration script and timings
+================================================================================
+
+Film: motion-o-2603-18856-x-explainer.mp4 · 64.2 s · 1920x1080 @ 30 fps
+Voice: Fish Audio Drama 3 (fishaudio/drama-3, revision 78e5ab79e49a…), private ephemeral H100 jobs on
+Modal, MODAL_PROFILE=arpagon only. Cloned from the synthetic narrator "voice-002" (a generated voice from the
+bzz voice-casting round, also used for the Halo film; no real person's voice). Two batches (8 + 4 texts);
+7 takes used. Every take was checked with local ASR: complete text, no extra words.
+Post: trailing silence trimmed; three long pauses shortened (cuts only inside silences below -40 dB);
+atempo 1.03 (pitch preserved).
+Music: ambient ACE-Step bed reused from the Halo film (bed_C_ambient_90bpm_41062), extended with one 2 s
+crossfade, sidechain-ducked under the voice. Master: 2-pass loudnorm, -14.0 LUFS integrated, -1.4 dBTP.
+
+Times are film seconds (speech start to end, measured with silencedetect at -40 dB on the placed track).
+TTS spelling in [brackets] where the spoken text differs from the on-screen caption.
+
+#  Film time        Scene                         Narration (as spoken)
+-- ---------------  ----------------------------  -------------------------------------------------------------
+1  0.43 –  5.82     Hook: real Highway Bus clip   "Most video models can tell you where an object is. Not how it actually moves."
+2  6.56 – 11.77     Tab 1 · Step 1 → Step 2       "Motion-o [Motion O], from Northeastern's ACLab [A C Lab], adds a Motion Chain-of-Thought."
+3 12.22 – 20.10     Tab 1 · Step 2 token clicks   "It tracks the bus across timestamps, then sums up its motion in one tag: west, fast, approaching."
+4 20.84 – 29.61     Tab 1 · Step 3 r_ground       "To reward real watching, it replays the clip with the motion frozen. If the motion tag changes, the grounding reward pays out."
+   (29.6 – 32.6     Step 4 SFT → GSPO, music only, on-screen chip "STEP 4 · Stage 1 SFT → Stage 2 GSPO")
+5 32.65 – 42.53     Tab 2 + gr.Workflow + stats   "We rebuilt the whole pipeline on Modal: twelve thousand and fifty-four MotionBench evaluations, on six GPUs, in about twenty minutes."
+6 43.16 – 56.27     GRPO A/B cards (Modal H200)   "Then, GRPO [G R P O] on an H200 [H two hundred]. FP32 [F P thirty-two] master weights moved three hundred and fourteen times more, and held-out accuracy rose six point seven points."
+7 57.00 – 63.08     End card                      "Motion-o [Motion O], explained and reproduced. Try the interactive explainer, live."
+
+Burned-in captions (start in film s; each starts with its spoken words, ±0.1 s):
+  0.35  "Most video models can tell you where an object is."   (hook headline)
+  3.95  "Not how it actually moves."                            (hook headline)
+  6.50  "Motion-o, from Northeastern's ACLab, adds a Motion Chain-of-Thought."
+ 12.15  "It tracks the bus across timestamps,"
+ 14.75  "then sums up its motion in one tag: west, fast, approaching."
+ 17.55  chip  <motion dir="W" speed="fast" scale="approaching"/>   (the tag the Explainer shows for this track)
+ 20.80  "To reward real watching, it replays the clip with the motion frozen."
+ 25.70  "If the motion tag changes, the grounding reward pays out."
+ 30.20  chip  STEP 4 · Stage 1 SFT → Stage 2 GSPO
+ 32.60  "We rebuilt the whole pipeline on Modal."
+ 35.30  "12,054 MotionBench evaluations, on 6 GPUs, in about 20 minutes."
+ 43.10  "Then, GRPO on a Modal H200."
+ 46.90  "FP32 master weights moved 314× more,"
+ 52.30  "and held-out accuracy rose +6.7 points."
+ 56.85  End card: "Motion-o · Interactive Explainer & Modal Reproduction" · CTA "Try the interactive explainer live →" (60.55)
+
+Numbers on screen and their sources
+  12,054 evals = 4,018 × 3 checkpoints, 0 decode errors, 0 missing videos ......... results.json (arms[*].n, decode_errors), README
+  6 GPUs (H100/H200, 2 shards per arm), 20.6 min .................................... results.json (hardware, runtime_min)
+  GRPO A/B, 1× H200, 42 steps, Arm A BF16 lr 5e-7 β 0.04 / Arm B FP32 lr 2e-5 β 0.01 . outputs/grpo_patch_ablation.json (arms.*.hyperparams)
+  314× = ΔL2 after BF16 save 0.241121 / 0.000768 ................................... grpo_patch_ablation.json (weight_delta.post_bf16_save_l2_diff)
+  +6.7 pts = 48.33 % − 41.67 % (pre-GRPO); +8.3 pts = 48.33 % − 40.0 % (BF16 control) grpo_patch_ablation.json (heldout_eval / pre_grpo_eval)
+  n = 60 held-out, 42 train, 0 video overlap ........................................ grpo_patch_ablation.json (split)
+  r_ground = 0.5·1[d≠d′] + 0.3·1[s≠s′] + 0.2·1[c≠c′] ................................ shown by the Explainer itself (Step 3)
+  bus tag dir="W" speed="fast" scale="approaching" ................................. spaces/explainer/data.json (reference track motion_bins)
+
+Picture sources (all real; no MotionBench video anywhere)
+  0.00–6.25   spaces/explainer/real_bus_highway.mp4 at 1× (played twice) + its reference track from data.json
+  6.25–20.55  take A: one continuous 1× screen take of Explainer v2, Tab 1 Steps 1→2, token clicks (no cuts)
+  20.55–32.40 take B: one continuous 1× take, Tab 1 Step 3 (Bus, then Park Walkers, Original vs Motion-Masked), presets, Step 4
+  32.40–37.60 take C: one continuous 1× take, Tab 2 (Highway Bus), fixed crop of the video row
+  37.60–42.90 screenshot of the live gr.Workflow Space (Workflow view)
+  Explainer captured at 2× HiDPI from the Space's own files served locally (data.json and clips byte-identical
+  to the live Space; index.html identical apart from two invisible link targets — the live copy was used).
+
+Attributions (on screen and on the end card)
+  Highway Bus: © 2009 Tomasz Sienicki (tsca), CC BY 3.0
+  Park Walkers: Nesnad, CC BY-SA 4.0 (incl. Motion-Masked adaptation)
+  Beach Soccer: Voltmetro, CC0 1.0
+  Green boxes: Verified Reference Track (RT-DETR-L + ByteTrack + Manual QA), not benchmark GT
+  Paper: Motion-o · arXiv:2603.18856 · Galoaa*, Moezzi*, Bai, Ostadabbas · ACLab, Northeastern University

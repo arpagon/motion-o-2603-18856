@@ -1,0 +1,398 @@
+[
+  {
+    "id": "cc0_east_ball",
+    "video_file": "cc0_east_ball.mp4",
+    "question": "In which direction does the orange ball move across the frame?\nA. Leftward (West)\nB. Rightward (East)\nC. Upward (North)\nD. It stays stationary",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "gt_answer": "B",
+    "gt_motion": {
+      "obj": "orange ball",
+      "dir": "E",
+      "speed": "moderate",
+      "scale": "stable"
+    },
+    "width": 640,
+    "height": 360,
+    "fps": 16,
+    "duration_s": 3.0,
+    "gt_track_sample": [
+      {
+        "t": 0.0,
+        "box_norm": [
+          0.0563,
+          0.3856,
+          0.1625,
+          0.5744
+        ]
+      },
+      {
+        "t": 0.25,
+        "box_norm": [
+          0.1227,
+          0.3856,
+          0.229,
+          0.5744
+        ]
+      },
+      {
+        "t": 0.5,
+        "box_norm": [
+          0.1892,
+          0.3856,
+          0.2955,
+          0.5744
+        ]
+      },
+      {
+        "t": 0.75,
+        "box_norm": [
+          0.2557,
+          0.3856,
+          0.362,
+          0.5744
+        ]
+      },
+      {
+        "t": 1.0,
+        "box_norm": [
+          0.3222,
+          0.3856,
+          0.4285,
+          0.5744
+        ]
+      },
+      {
+        "t": 1.25,
+        "box_norm": [
+          0.3887,
+          0.3856,
+          0.4949,
+          0.5744
+        ]
+      },
+      {
+        "t": 1.5,
+        "box_norm": [
+          0.4552,
+          0.3856,
+          0.5614,
+          0.5744
+        ]
+      },
+      {
+        "t": 1.75,
+        "box_norm": [
+          0.5217,
+          0.3856,
+          0.6279,
+          0.5744
+        ]
+      },
+      {
+        "t": 2.0,
+        "box_norm": [
+          0.5882,
+          0.3856,
+          0.6944,
+          0.5744
+        ]
+      },
+      {
+        "t": 2.25,
+        "box_norm": [
+          0.6547,
+          0.3856,
+          0.7609,
+          0.5744
+        ]
+      },
+      {
+        "t": 2.5,
+        "box_norm": [
+          0.7211,
+          0.3856,
+          0.8274,
+          0.5744
+        ]
+      },
+      {
+        "t": 2.75,
+        "box_norm": [
+          0.7876,
+          0.3856,
+          0.8939,
+          0.5744
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cc0_approaching_box",
+    "video_file": "cc0_approaching_box.mp4",
+    "question": "How does the blue object move relative to the camera?\nA. Moving away (receding)\nB. Moving toward the camera (approaching)\nC. Moving left to right at constant depth\nD. Completely frozen",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "gt_answer": "B",
+    "gt_motion": {
+      "obj": "blue object",
+      "dir": "STAT",
+      "speed": "stationary",
+      "scale": "approaching"
+    },
+    "width": 640,
+    "height": 360,
+    "fps": 16,
+    "duration_s": 3.0,
+    "gt_track_sample": [
+      {
+        "t": 0.0,
+        "box_norm": [
+          0.4594,
+          0.47,
+          0.5406,
+          0.57
+        ]
+      },
+      {
+        "t": 0.25,
+        "box_norm": [
+          0.4469,
+          0.4544,
+          0.5531,
+          0.5856
+        ]
+      },
+      {
+        "t": 0.5,
+        "box_norm": [
+          0.4344,
+          0.4388,
+          0.5656,
+          0.6012
+        ]
+      },
+      {
+        "t": 0.75,
+        "box_norm": [
+          0.4219,
+          0.4232,
+          0.5781,
+          0.6168
+        ]
+      },
+      {
+        "t": 1.0,
+        "box_norm": [
+          0.4094,
+          0.4076,
+          0.5906,
+          0.6324
+        ]
+      },
+      {
+        "t": 1.25,
+        "box_norm": [
+          0.3969,
+          0.392,
+          0.6031,
+          0.648
+        ]
+      },
+      {
+        "t": 1.5,
+        "box_norm": [
+          0.3844,
+          0.3764,
+          0.6156,
+          0.6636
+        ]
+      },
+      {
+        "t": 1.75,
+        "box_norm": [
+          0.3719,
+          0.3608,
+          0.6281,
+          0.6792
+        ]
+      },
+      {
+        "t": 2.0,
+        "box_norm": [
+          0.3594,
+          0.3452,
+          0.6406,
+          0.6948
+        ]
+      },
+      {
+        "t": 2.25,
+        "box_norm": [
+          0.3469,
+          0.3296,
+          0.6531,
+          0.7104
+        ]
+      },
+      {
+        "t": 2.5,
+        "box_norm": [
+          0.3344,
+          0.314,
+          0.6656,
+          0.726
+        ]
+      },
+      {
+        "t": 2.75,
+        "box_norm": [
+          0.3219,
+          0.2984,
+          0.6781,
+          0.7416
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cc0_bounce_3x",
+    "video_file": "cc0_bounce_3x.mp4",
+    "question": "How many times does the green ball jump up and return to the ground line?\nA. 1 time\nB. 2 times\nC. 3 times\nD. 5 times",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "gt_answer": "C",
+    "gt_motion": {
+      "obj": "green ball",
+      "dir": "N",
+      "speed": "fast",
+      "scale": "stable"
+    },
+    "width": 640,
+    "height": 360,
+    "fps": 16,
+    "duration_s": 3.0,
+    "gt_track_sample": [
+      {
+        "t": 0.0,
+        "box_norm": [
+          0.4562,
+          0.7111,
+          0.5437,
+          0.8667
+        ]
+      },
+      {
+        "t": 0.25,
+        "box_norm": [
+          0.4562,
+          0.3317,
+          0.5437,
+          0.4873
+        ]
+      },
+      {
+        "t": 0.5,
+        "box_norm": [
+          0.4562,
+          0.1836,
+          0.5437,
+          0.3392
+        ]
+      },
+      {
+        "t": 0.75,
+        "box_norm": [
+          0.4562,
+          0.3571,
+          0.5437,
+          0.5126
+        ]
+      },
+      {
+        "t": 1.0,
+        "box_norm": [
+          0.4562,
+          0.6759,
+          0.5437,
+          0.8314
+        ]
+      },
+      {
+        "t": 1.25,
+        "box_norm": [
+          0.4562,
+          0.3081,
+          0.5437,
+          0.4636
+        ]
+      },
+      {
+        "t": 1.5,
+        "box_norm": [
+          0.4562,
+          0.186,
+          0.5437,
+          0.3415
+        ]
+      },
+      {
+        "t": 1.75,
+        "box_norm": [
+          0.4562,
+          0.384,
+          0.5437,
+          0.5396
+        ]
+      },
+      {
+        "t": 2.0,
+        "box_norm": [
+          0.4562,
+          0.6408,
+          0.5437,
+          0.7963
+        ]
+      },
+      {
+        "t": 2.25,
+        "box_norm": [
+          0.4562,
+          0.2862,
+          0.5437,
+          0.4418
+        ]
+      },
+      {
+        "t": 2.5,
+        "box_norm": [
+          0.4562,
+          0.1907,
+          0.5437,
+          0.3462
+        ]
+      },
+      {
+        "t": 2.75,
+        "box_norm": [
+          0.4562,
+          0.4124,
+          0.5437,
+          0.568
+        ]
+      }
+    ]
+  }
+]

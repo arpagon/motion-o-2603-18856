@@ -1,0 +1,41 @@
+✓ Initialized. View run at 
+https://modal.com/apps/modal-workspace/main/ap-ijMc9y0J5uUEQao9VWy7GC
+✓ Created objects.
+├── 🔨 Created mount 
+│   /home/user/Workspace/arpagon/motion
+│   -o-2603-18856/modal_app/prepare_data.py
+├── 🔨 Created function prepare_models.
+└── 🔨 Created function prepare_motionbench_dev.
+[prepare] Metadata ready: /vol/datasets/motionbench/MotionBench/video_info.meta.jsonl
+[prepare] Indexed MotionBench/public-dataset in 3 tree API pages (running total=2430)
+[prepare] Indexed MotionBench/self-collected in 3 tree API pages (running total=5385)
+[prepare] DEV QA count=4018, unique DEV videos=2706, missing_in_repo=0
+[prepare] Need to download 1717/2706 DEV videos via bulk Xet CAS...
+[prepare] Xet chunk 500/1717 committed (509.8 MB in 30.2s, total elapsed=32.7s)
+[prepare] Xet chunk 1000/1717 committed (1604.5 MB in 37.4s, total elapsed=70.1s)
+[prepare] Xet chunk 1500/1717 committed (1752.3 MB in 37.4s, total elapsed=107.5s)
+[prepare] Xet chunk 1717/1717 committed (760.0 MB in 16.4s, total elapsed=124.0s)
+[local] Wrote outputs/volume_manifest.json
+[prepare] Committed MotionBench DEV volume: {
+  "dataset_repo": "zai-org/MotionBench",
+  "dataset_revision": "f099db892172a015c489507c9abe56b036d960ef",
+  "dev_qa_count": 4018,
+  "dev_video_count": 2706,
+  "missing_video_count": 0,
+  "total_video_bytes": 6379871543,
+  "total_video_gb": 6.38,
+  "category_counts": {
+    "Action Order": 519,
+    "Motion-related Objects": 690,
+    "Repetition Count": 400,
+    "Location-related Motion": 546,
+    "Camera Motion": 385,
+    "Motion Recognition": 1478
+  },
+  "meta_sha256": "0f6cc2a3a329470d9d2e945480829b23937025a4aeb0f1fb9c63a0e91bbf6d3b",
+  "elapsed_sec": 124.5
+}
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-13T12:00:19-0500 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/modal-workspace/main/ap-ijMc9y0J5uUEQao9VWy7GC

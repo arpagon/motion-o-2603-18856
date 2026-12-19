@@ -1,0 +1,426 @@
+{
+  "claim_id": "2603.18856/table-2",
+  "paper": "arXiv:2603.18856v2",
+  "benchmark": "MotionBench (dev split, 4,018 QA items / 2,706 videos)",
+  "reported": {
+    "open_o3_video": 45.0,
+    "open_o3_mcot_no_vg": 60.0,
+    "open_o3_mcot": 63.0,
+    "delta_mcot_vg_vs_baseline": 18.0,
+    "delta_mcot_novg_vs_baseline": 15.0
+  },
+  "measured": {
+    "open_o3_video": 58.313,
+    "open_o3_mcot_no_vg": 58.064,
+    "open_o3_mcot": 58.213,
+    "delta_mcot_vg_vs_baseline": -0.1,
+    "delta_mcot_novg_vs_baseline": -0.249
+  },
+  "tolerance": 3.0,
+  "entrypoint": "run.sh",
+  "hardware": "Modal 6x H100/H200 80GB-141GB (2 shards/arm)",
+  "runtime_min": 20.6,
+  "arms": {
+    "open_o3_video": {
+      "arm_key": "open_o3_video",
+      "paper_reported": 45.0,
+      "n": 4018,
+      "correct_upstream": 2343,
+      "acc_upstream": 58.313,
+      "ci95_upstream": [
+        56.781,
+        59.828
+      ],
+      "correct_fallback": 2343,
+      "acc_fallback": 58.313,
+      "ci95_fallback": [
+        56.781,
+        59.828
+      ],
+      "decode_errors": 0,
+      "empty_pred_upstream": 0,
+      "empty_pred_fallback": 0,
+      "mean_output_tokens": 2.01,
+      "by_category": {
+        "Action Order": {
+          "n": 519,
+          "correct_upstream": 226,
+          "acc_upstream": 43.545,
+          "ci95_upstream": [
+            39.342,
+            47.843
+          ],
+          "correct_fallback": 226,
+          "acc_fallback": 43.545,
+          "ci95_fallback": [
+            39.342,
+            47.843
+          ]
+        },
+        "Camera Motion": {
+          "n": 385,
+          "correct_upstream": 227,
+          "acc_upstream": 58.961,
+          "ci95_upstream": [
+            53.982,
+            63.763
+          ],
+          "correct_fallback": 227,
+          "acc_fallback": 58.961,
+          "ci95_fallback": [
+            53.982,
+            63.763
+          ]
+        },
+        "Location-related Motion": {
+          "n": 546,
+          "correct_upstream": 329,
+          "acc_upstream": 60.256,
+          "ci95_upstream": [
+            56.094,
+            64.276
+          ],
+          "correct_fallback": 329,
+          "acc_fallback": 60.256,
+          "ci95_fallback": [
+            56.094,
+            64.276
+          ]
+        },
+        "Motion Recognition": {
+          "n": 1478,
+          "correct_upstream": 928,
+          "acc_upstream": 62.788,
+          "ci95_upstream": [
+            60.293,
+            65.216
+          ],
+          "correct_fallback": 928,
+          "acc_fallback": 62.788,
+          "ci95_fallback": [
+            60.293,
+            65.216
+          ]
+        },
+        "Motion-related Objects": {
+          "n": 690,
+          "correct_upstream": 511,
+          "acc_upstream": 74.058,
+          "ci95_upstream": [
+            70.661,
+            77.189
+          ],
+          "correct_fallback": 511,
+          "acc_fallback": 74.058,
+          "ci95_fallback": [
+            70.661,
+            77.189
+          ]
+        },
+        "Repetition Count": {
+          "n": 400,
+          "correct_upstream": 122,
+          "acc_upstream": 30.5,
+          "ci95_upstream": [
+            26.191,
+            35.18
+          ],
+          "correct_fallback": 122,
+          "acc_fallback": 30.5,
+          "ci95_fallback": [
+            26.191,
+            35.18
+          ]
+        }
+      }
+    },
+    "open_o3_mcot_no_vg": {
+      "arm_key": "open_o3_mcot_no_vg",
+      "paper_reported": 60.0,
+      "n": 4018,
+      "correct_upstream": 2333,
+      "acc_upstream": 58.064,
+      "ci95_upstream": [
+        56.531,
+        59.581
+      ],
+      "correct_fallback": 2333,
+      "acc_fallback": 58.064,
+      "ci95_fallback": [
+        56.531,
+        59.581
+      ],
+      "decode_errors": 0,
+      "empty_pred_upstream": 0,
+      "empty_pred_fallback": 0,
+      "mean_output_tokens": 2.0,
+      "by_category": {
+        "Action Order": {
+          "n": 519,
+          "correct_upstream": 220,
+          "acc_upstream": 42.389,
+          "ci95_upstream": [
+            38.209,
+            46.681
+          ],
+          "correct_fallback": 220,
+          "acc_fallback": 42.389,
+          "ci95_fallback": [
+            38.209,
+            46.681
+          ]
+        },
+        "Camera Motion": {
+          "n": 385,
+          "correct_upstream": 222,
+          "acc_upstream": 57.662,
+          "ci95_upstream": [
+            52.675,
+            62.498
+          ],
+          "correct_fallback": 222,
+          "acc_fallback": 57.662,
+          "ci95_fallback": [
+            52.675,
+            62.498
+          ]
+        },
+        "Location-related Motion": {
+          "n": 546,
+          "correct_upstream": 330,
+          "acc_upstream": 60.44,
+          "ci95_upstream": [
+            56.279,
+            64.454
+          ],
+          "correct_fallback": 330,
+          "acc_fallback": 60.44,
+          "ci95_fallback": [
+            56.279,
+            64.454
+          ]
+        },
+        "Motion Recognition": {
+          "n": 1478,
+          "correct_upstream": 931,
+          "acc_upstream": 62.991,
+          "ci95_upstream": [
+            60.498,
+            65.415
+          ],
+          "correct_fallback": 931,
+          "acc_fallback": 62.991,
+          "ci95_fallback": [
+            60.498,
+            65.415
+          ]
+        },
+        "Motion-related Objects": {
+          "n": 690,
+          "correct_upstream": 513,
+          "acc_upstream": 74.348,
+          "ci95_upstream": [
+            70.961,
+            77.465
+          ],
+          "correct_fallback": 513,
+          "acc_fallback": 74.348,
+          "ci95_fallback": [
+            70.961,
+            77.465
+          ]
+        },
+        "Repetition Count": {
+          "n": 400,
+          "correct_upstream": 117,
+          "acc_upstream": 29.25,
+          "ci95_upstream": [
+            25.006,
+            33.889
+          ],
+          "correct_fallback": 117,
+          "acc_fallback": 29.25,
+          "ci95_fallback": [
+            25.006,
+            33.889
+          ]
+        }
+      }
+    },
+    "open_o3_mcot": {
+      "arm_key": "open_o3_mcot",
+      "paper_reported": 63.0,
+      "n": 4018,
+      "correct_upstream": 2339,
+      "acc_upstream": 58.213,
+      "ci95_upstream": [
+        56.681,
+        59.73
+      ],
+      "correct_fallback": 2339,
+      "acc_fallback": 58.213,
+      "ci95_fallback": [
+        56.681,
+        59.73
+      ],
+      "decode_errors": 0,
+      "empty_pred_upstream": 0,
+      "empty_pred_fallback": 0,
+      "mean_output_tokens": 2.0,
+      "by_category": {
+        "Action Order": {
+          "n": 519,
+          "correct_upstream": 226,
+          "acc_upstream": 43.545,
+          "ci95_upstream": [
+            39.342,
+            47.843
+          ],
+          "correct_fallback": 226,
+          "acc_fallback": 43.545,
+          "ci95_fallback": [
+            39.342,
+            47.843
+          ]
+        },
+        "Camera Motion": {
+          "n": 385,
+          "correct_upstream": 222,
+          "acc_upstream": 57.662,
+          "ci95_upstream": [
+            52.675,
+            62.498
+          ],
+          "correct_fallback": 222,
+          "acc_fallback": 57.662,
+          "ci95_fallback": [
+            52.675,
+            62.498
+          ]
+        },
+        "Location-related Motion": {
+          "n": 546,
+          "correct_upstream": 331,
+          "acc_upstream": 60.623,
+          "ci95_upstream": [
+            56.464,
+            64.633
+          ],
+          "correct_fallback": 331,
+          "acc_fallback": 60.623,
+          "ci95_fallback": [
+            56.464,
+            64.633
+          ]
+        },
+        "Motion Recognition": {
+          "n": 1478,
+          "correct_upstream": 928,
+          "acc_upstream": 62.788,
+          "ci95_upstream": [
+            60.293,
+            65.216
+          ],
+          "correct_fallback": 928,
+          "acc_fallback": 62.788,
+          "ci95_fallback": [
+            60.293,
+            65.216
+          ]
+        },
+        "Motion-related Objects": {
+          "n": 690,
+          "correct_upstream": 512,
+          "acc_upstream": 74.203,
+          "ci95_upstream": [
+            70.811,
+            77.327
+          ],
+          "correct_fallback": 512,
+          "acc_fallback": 74.203,
+          "ci95_fallback": [
+            70.811,
+            77.327
+          ]
+        },
+        "Repetition Count": {
+          "n": 400,
+          "correct_upstream": 120,
+          "acc_upstream": 30.0,
+          "ci95_upstream": [
+            25.717,
+            34.664
+          ],
+          "correct_fallback": 120,
+          "acc_fallback": 30.0,
+          "ci95_fallback": [
+            25.717,
+            34.664
+          ]
+        }
+      }
+    }
+  },
+  "paired_comparisons": {
+    "mcot_vg_vs_baseline_upstream": {
+      "n_paired": 4018,
+      "both_correct": 2276,
+      "both_wrong": 1612,
+      "regressions_a_only": 67,
+      "gains_b_only": 63,
+      "net_gain_count": -4,
+      "delta_pts": -0.1,
+      "mcnemar_exact_p": 0.7925825227940961
+    },
+    "mcot_vg_vs_baseline_fallback": {
+      "n_paired": 4018,
+      "both_correct": 2276,
+      "both_wrong": 1612,
+      "regressions_a_only": 67,
+      "gains_b_only": 63,
+      "net_gain_count": -4,
+      "delta_pts": -0.1,
+      "mcnemar_exact_p": 0.7925825227940961
+    },
+    "mcot_novg_vs_baseline_upstream": {
+      "n_paired": 4018,
+      "both_correct": 2271,
+      "both_wrong": 1613,
+      "regressions_a_only": 72,
+      "gains_b_only": 62,
+      "net_gain_count": -10,
+      "delta_pts": -0.249,
+      "mcnemar_exact_p": 0.43699054908597307
+    },
+    "mcot_novg_vs_baseline_fallback": {
+      "n_paired": 4018,
+      "both_correct": 2271,
+      "both_wrong": 1613,
+      "regressions_a_only": 72,
+      "gains_b_only": 62,
+      "net_gain_count": -10,
+      "delta_pts": -0.249,
+      "mcnemar_exact_p": 0.43699054908597307
+    },
+    "mcot_vg_vs_novg_upstream": {
+      "n_paired": 4018,
+      "both_correct": 2318,
+      "both_wrong": 1664,
+      "regressions_a_only": 15,
+      "gains_b_only": 21,
+      "net_gain_count": 6,
+      "delta_pts": 0.149,
+      "mcnemar_exact_p": 0.4050322461407632
+    },
+    "mcot_vg_vs_novg_fallback": {
+      "n_paired": 4018,
+      "both_correct": 2318,
+      "both_wrong": 1664,
+      "regressions_a_only": 15,
+      "gains_b_only": 21,
+      "net_gain_count": 6,
+      "delta_pts": 0.149,
+      "mcnemar_exact_p": 0.4050322461407632
+    }
+  }
+}

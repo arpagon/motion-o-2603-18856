@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f172a'/><circle cx='16' cy='16' r='9' fill='none' stroke='%2338bdf8' stroke-width='3'/><line x1='16' y1='16' x2='24' y2='16' stroke='%234ade80' stroke-width='3'/></svg>" />
+<title>Motion-o (arXiv:2603.18856) · Interactive Paper Explainer</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --panel-2: #f1f5f9;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --stage: #0b1120;
+    --code-bg: #f8fafc;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --arm-base-txt: #334155;
+    --arm-novg-txt: #b45309;
+    --arm-vg-txt: #0369a1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --stage: #060a14;
+      --code-bg: #0f172a;
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --arm-base-txt: #cbd5e1;
+      --arm-novg-txt: #fbbf24;
+      --arm-vg-txt: #38bdf8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .shell {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 7px 14px 8px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  h1 { margin: 0; font-size: 16px; font-weight: 760; letter-spacing: -0.02em; }
+  .sub { font-size: 11.5px; color: var(--muted); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.03em;
+    text-transform: uppercase; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge-red { background: var(--red-soft); color: var(--red); }
+  .badge-blue { background: var(--accent-soft); color: var(--accent); }
+  .badge-green { background: var(--green-soft); color: var(--green); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+
+  .tabs {
+    display: inline-flex; background: var(--panel-2);
+    border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px;
+  }
+  .tab-btn {
+    border: 0; background: transparent; color: var(--muted);
+    font-weight: 650; font-size: 12px; padding: 5px 11px; border-radius: 7px; cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--panel); color: var(--ink); box-shadow: var(--shadow); }
+  .topbar-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .vid-open-btn {
+    border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+    font-weight: 700; font-size: 11.5px; padding: 5px 10px; border-radius: 8px;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .vid-open-btn:hover { background: var(--accent); color: #fff; }
+  .vid-modal {
+    position: fixed; inset: 0; z-index: 999; display: none;
+    align-items: center; justify-content: center; padding: 18px;
+    background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(4px);
+  }
+  .vid-modal.open { display: flex; }
+  .vid-modal-card {
+    width: min(960px, 94vw); background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .vid-modal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .vid-modal-close {
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--ink);
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer;
+  }
+  .vid-modal-close:hover { border-color: var(--accent); color: var(--accent); }
+  .vid-modal video {
+    width: 100%; max-height: 76vh; aspect-ratio: 16 / 9; background: #000;
+    border-radius: 8px; border: 1px solid var(--border); display: block;
+  }
+
+  .view { display: none; flex: 1; min-height: 0; }
+  .view.active { display: flex; flex-direction: column; gap: 7px; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+  }
+  @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 12px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 7px; min-height: 0;
+  }
+  .card-title {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; font-weight: 700; font-size: 12.5px; flex-wrap: wrap;
+  }
+
+  .pill-group { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .pill {
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--muted);
+    font-size: 11px; font-weight: 600; padding: 3px 7.5px; border-radius: 6px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .pill.step-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pill-sep { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; padding: 0 3px; }
+
+  /* Video + Canvas Stages */
+  .dual-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .dual-stage.single { grid-template-columns: 1fr; }
+  .stage-box { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .stage-cap {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10.5px; font-weight: 700; color: var(--muted);
+  }
+  .stage-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: var(--stage); border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .stage-wrap video, .stage-wrap canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  }
+  .stage-wrap canvas { pointer-events: none; }
+  .stage-pill {
+    position: absolute; top: 6px; right: 6px; font-size: 10px; font-weight: 700;
+    padding: 2px 6px; border-radius: 5px; background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.35); pointer-events: none;
+  }
+  .legend-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    font-size: 11px; color: var(--muted); padding: 2px 0;
+  }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
+  .scrubber-bar {
+    display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted);
+  }
+  .scrubber-bar input[type="range"] { flex: 1; accent-color: var(--accent); }
+  .play-btn {
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--ink);
+    font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+    min-width: 68px;
+  }
+  .play-btn:hover { border-color: var(--accent); }
+
+  .callout {
+    background: var(--panel-2); border-left: 3px solid var(--accent);
+    border-radius: 6px; padding: 7px 9px; font-size: 11.8px; line-height: 1.42;
+  }
+  .callout.green { border-left-color: var(--green); background: var(--green-soft); }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout.red { border-left-color: var(--red); background: var(--red-soft); }
+
+  /* Interactive MCoT Token Chips in Learn Tab */
+  .token-stream {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px; line-height: 1.65;
+  }
+  .tok-chip {
+    display: inline-block; padding: 1px 5px; border-radius: 5px;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.12s;
+    margin: 1px 1px;
+  }
+  .tok-chip:hover, .tok-chip.active {
+    border-color: var(--accent); background: var(--accent-soft);
+  }
+  .tok-obj { color: var(--accent); font-weight: 700; }
+  .tok-box { color: var(--amber); font-weight: 650; }
+  .tok-mot { color: var(--green); font-weight: 750; }
+  .tok-stat { color: var(--red); font-weight: 750; }
+
+  .eq-box {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 10px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11.5px; text-align: center;
+  }
+  .calc-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  }
+  .calc-col {
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px 8px; font-size: 11px;
+  }
+  .calc-col select {
+    width: 100%; margin-top: 4px; padding: 3px 5px; border-radius: 5px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+    font-size: 11px; font-weight: 600;
+  }
+
+  /* Arm Cards in Evidence Tab */
+  .arms-stack { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; overflow-y: auto; }
+  .arm-card {
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px;
+    background: var(--panel-2); cursor: pointer; transition: border-color 0.14s;
+  }
+  .arm-card.selected { border-color: var(--accent); background: var(--panel); }
+  .arm-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+  .arm-name { font-weight: 750; font-size: 12px; }
+  .arm-metrics { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 10.5px; color: var(--muted); margin-bottom: 4px; }
+  .trace-text {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px; line-height: 1.38; background: var(--code-bg);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 7px; max-height: 68px; overflow-y: auto; word-break: break-word;
+  }
+  .hl-obj { color: var(--accent); font-weight: 700; }
+  .hl-box { color: var(--amber); font-weight: 600; }
+  .hl-mot { color: var(--green); font-weight: 750; background: var(--green-soft); padding: 0 3px; border-radius: 3px; }
+  .hl-stat { color: var(--red); font-weight: 750; background: var(--red-soft); padding: 0 3px; border-radius: 3px; }
+
+  /* Forensic Tab Tables */
+  table.mini { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.mini th, table.mini td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); }
+  table.mini th { color: var(--muted); font-size: 10.5px; font-weight: 700; text-transform: uppercase; }
+  table.mini td.num, table.mini th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar-track { height: 8px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .foot-note {
+    font-size: 10.5px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    padding-top: 2px;
+  }
+  a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .err-banner {
+    display: none; background: var(--red-soft); color: var(--red);
+    border: 1px solid var(--red); border-radius: 8px; padding: 8px 12px; font-weight: 650;
+  }
+
+  /* Compact density for 1280x800 & HF 850px iframe */
+  @media (max-height: 860px) {
+    .shell { padding: 5px 12px 6px; gap: 5px; }
+    .topbar { padding-bottom: 4px; }
+    .card { padding: 7px 10px; gap: 5px; }
+    .trace-text { max-height: 54px; font-size: 10px; }
+    .callout { padding: 5px 8px; font-size: 11.2px; }
+    h1 { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge badge-blue">arXiv:2603.18856</span>
+      <div>
+        <h1>Motion-o · Trajectory-Grounded Video Reasoning</h1>
+        <div class="sub">Interactive guide to Motion Chain-of-Thought (MCoT), Motion Grounding Reward (r<sub>ground</sub>), and our 4,018-question MotionBench audit</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="vid-open-btn" id="open-overview-btn" type="button" title="Watch the 64-second narrated explainer overview">▶ 64s Video</button>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-view="learn">1. Learn the Paper</button>
+        <button class="tab-btn" data-view="evidence">2. Inspect the Evidence</button>
+        <button class="tab-btn" data-view="forensic">3. 4,018 Audit &amp; Forensics</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="err-banner" class="err-banner"></div>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 1: LEARN THE PAPER (PEDAGOGICAL FIRST IMPRESSION — REAL VIDEO!)   -->
+  <!-- ====================================================================== -->
+  <section id="view-learn" class="view active">
+    <div class="two-col">
+      <!-- Left: Real Natural Video Stage (Single or Synchronized Dual) -->
+      <div class="card">
+        <div class="card-title">
+          <span id="learn-stage-title">Real Scene · Highway Bus (Fixed Camera)</span>
+          <div class="pill-group" id="learn-clip-pills"></div>
+        </div>
+
+        <div class="legend-bar" id="learn-legend">
+          <span><span class="dot" style="background:#4ade80"></span>Verified Reference Track (RT-DETR-L + ByteTrack + Manual QA)</span>
+          <span><span class="dot" style="background:#facc15"></span>Centroid Trail (Δc)</span>
+          <span><span class="dot" style="background:#38bdf8"></span>Active Token Highlight</span>
+        </div>
+
+        <div class="dual-stage single" id="learn-dual-stage">
+          <div class="stage-box">
+            <div class="stage-cap">
+              <span id="learn-left-cap">Original Video (16 fps continuous motion)</span>
+              <span id="learn-license-badge" class="badge badge-green">CC BY 3.0</span>
+            </div>
+            <div class="stage-wrap">
+              <video id="learn-vid-real" muted loop playsinline preload="auto"></video>
+              <canvas id="learn-cvs-real" width="640" height="360"></canvas>
+              <div class="stage-pill" id="learn-pill-real">ORIGINAL · STEP 1</div>
+            </div>
+          </div>
+          <div class="stage-box" id="learn-mask-box" style="display:none;">
+            <div class="stage-cap">
+              <span style="color:var(--red)">Motion-Masked Video (Frozen Keyframes)</span>
+              <span class="badge badge-red">r_ground Probe</span>
+            </div>
+            <div class="stage-wrap">
+              <video id="learn-vid-mask" muted loop playsinline preload="auto"></video>
+              <canvas id="learn-cvs-mask" width="640" height="360"></canvas>
+              <div class="stage-pill" style="border-color:rgba(248,113,113,0.6)">MOTION-MASKED</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scrubber-bar">
+          <button class="play-btn" id="learn-play-btn">Play</button>
+          <input id="learn-slider" type="range" min="0" max="100" value="55" />
+          <span id="learn-time-lbl">t = 1.76s / 3.20s</span>
+        </div>
+
+        <div class="callout" id="learn-caption"></div>
+      </div>
+
+      <!-- Right: 4-Step Guided Story -->
+      <div class="card">
+        <div class="card-title">
+          <span>Guided Walkthrough</span>
+          <div class="pill-group" id="learn-stepper">
+            <button class="pill step-active" data-step="1">1. Where vs How</button>
+            <button class="pill" data-step="2">2. MCoT Tokens</button>
+            <button class="pill" data-step="3">3. r_ground Reward</button>
+            <button class="pill" data-step="4">4. SFT → GSPO</button>
+          </div>
+        </div>
+
+        <div id="learn-step-body" style="display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;overflow-y:auto;"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;border-top:1px solid var(--border);">
+          <button class="pill" id="learn-prev">← Previous</button>
+          <span class="sub" id="learn-step-counter">Step 1 of 4</span>
+          <button class="pill active" id="learn-next">Next: MCoT Tokens →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 2: INSPECT THE EVIDENCE (REAL 3-CHECKPOINT PREDICTIONS)           -->
+  <!-- ====================================================================== -->
+  <section id="view-evidence" class="view">
+    <div class="two-col">
+      <!-- Left: Synchronized Real vs Motion-Masked Stage -->
+      <div class="card">
+        <div class="card-title">
+          <span>Real Checkpoint Evidence (Synchronized Real vs. Masked)</span>
+          <div class="pill-group" id="ev-trace-toggle">
+            <button class="pill active" data-tmode="real">Show Real Traces</button>
+            <button class="pill" data-tmode="motion_masked">Show Masked Traces</button>
+          </div>
+        </div>
+
+        <div class="pill-group" id="ev-case-pills"></div>
+
+        <div class="legend-bar">
+          <span><span class="dot" style="background:#4ade80"></span><b>Reference Track</b> (RT-DETR / Synthetic GT)</span>
+          <span><span class="dot" style="background:#38bdf8"></span><b>Model Pred Box</b> (active @ t)</span>
+          <span><span class="dot" style="background:#facc15"></span><b>Predicted Trail</b> (per object)</span>
+        </div>
+
+        <div class="dual-stage" id="ev-dual-stage">
+          <div class="stage-box">
+            <div class="stage-cap">
+              <span id="ev-cap-real">Original Video (16f)</span>
+              <span id="ev-pred-real" class="badge badge-green">Pred: B</span>
+            </div>
+            <div class="stage-wrap">
+              <video id="ev-vid-real" muted loop playsinline preload="auto"></video>
+              <canvas id="ev-cvs-real" width="640" height="360"></canvas>
+              <div class="stage-pill" id="ev-pill-real">REAL · +MCoT (+vg)</div>
+            </div>
+          </div>
+          <div class="stage-box" id="ev-mask-col">
+            <div class="stage-cap">
+              <span style="color:var(--red)">Motion-Masked (Frozen Keyframes)</span>
+              <span id="ev-pred-mask" class="badge badge-amber">Pred: B</span>
+            </div>
+            <div class="stage-wrap">
+              <video id="ev-vid-mask" muted loop playsinline preload="auto"></video>
+              <canvas id="ev-cvs-mask" width="640" height="360"></canvas>
+              <div class="stage-pill" style="border-color:rgba(248,113,113,0.6)">MASKED · r_ground</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scrubber-bar">
+          <button class="play-btn" id="ev-play-btn">Play</button>
+          <input id="ev-slider" type="range" min="0" max="100" value="50" />
+          <span id="ev-time-lbl">t = 1.60s</span>
+          <a id="ev-src-link" href="#" target="_blank" rel="noopener" style="font-size:11px;display:none;">Source clip ↗</a>
+        </div>
+
+        <div class="callout amber" id="ev-diagnosis"></div>
+      </div>
+
+      <!-- Right: Question + 3 Real Checkpoint Cards -->
+      <div class="card">
+        <div class="card-title">
+          <span>Click a Checkpoint to Inspect Its Boxes &amp; Trace</span>
+          <span class="sub" id="ev-gt-badge"></span>
+        </div>
+
+        <div class="callout" id="ev-question" style="white-space:pre-line;font-size:11.3px;"></div>
+
+        <div class="arms-stack" id="ev-arms-stack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 3: FULL 4,018 BENCHMARK & FORENSICS                               -->
+  <!-- ====================================================================== -->
+  <section id="view-forensic" class="view">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">
+          <span>Full MotionBench DEV Audit (n = 4,018 · 0 Missing Videos)</span>
+          <span class="badge badge-red">Verdict: Falsified (-0.10 pts)</span>
+        </div>
+        <div id="cat-chart"></div>
+        <table class="mini" id="cat-table"></table>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+        <div class="card">
+          <div class="card-title">
+            <span>Why Released Checkpoints Collapsed: Weights &amp; Training Data</span>
+            <span class="badge badge-amber">729-Tensor + STGR Audit</span>
+          </div>
+          <div id="weight-bars" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div class="sub">
+            <b>1. BF16 GRPO Stagnation:</b> 617/729 tensors are bit-identical; GRPO (<code>lr=5e-7</code>, BF16) separated <code>no-vg</code> and <code>+vg</code> by only <code>max |Δw|=6.1e-5</code> (~1–2 BF16 ULPs), yielding <b>98.90%</b> identical predictions.
+            <b>2. Training-Data Skew:</b> Full <code>STGR-SFT</code> is <b>61.4% STAT</b> (77–90% non-PLM); <code>STGR-RL</code> is <b>100% STAT</b> (16,175/16,175) from a 1-entry <code>key_frames</code> bug; <b>58.2%</b> of public densified SFT tags contradict injected boxes.
+          </div>
+          <div class="callout green" id="grpo-patch-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Confounder Elimination Across 4 Independent Protocols</span>
+            <span class="badge badge-green">Zero Inference Artifacts</span>
+          </div>
+          <table class="mini">
+            <thead>
+              <tr><th>Protocol / Audit</th><th class="num">N</th><th class="num">Base</th><th class="num">no-vg</th><th class="num">+vg</th><th class="num">Gap</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Full Mode A (N=16, author script)</b></td><td class="num">4,018</td><td class="num">58.31%</td><td class="num">58.06%</td><td class="num">58.21%</td><td class="num"><b>-0.10</b></td></tr>
+              <tr><td>Mode A (N=64, Appendix F.1)</td><td class="num">120</td><td class="num">52.50%</td><td class="num">53.33%</td><td class="num">53.33%</td><td class="num">+0.83</td></tr>
+              <tr><td>Mode B (MCoT &lt;think&gt;&lt;motion/&gt;)</td><td class="num">120</td><td class="num">50.00%</td><td class="num">50.83%</td><td class="num">50.00%</td><td class="num">+0.00</td></tr>
+              <tr><td>Mode B Motion-Masked (2 frozen)</td><td class="num">120</td><td class="num">50.83%</td><td class="num">55.00%</td><td class="num">54.17%</td><td class="num">+3.34</td></tr>
+              <tr><td><b>Native transformers==5.1.0 (no vLLM)</b></td><td class="num">30</td><td class="num">43.33%</td><td class="num">43.33%</td><td class="num">43.33%</td><td class="num"><b>+0.00</b></td></tr>
+            </tbody>
+          </table>
+          <div class="sub">In native <code>transformers==5.1.0</code> (<code>mrope_section=[16,24,24]</code> active), all 3 arms produced <b>30/30 (100%) identical predictions</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot-note">
+    <span>Paper: <a href="https://arxiv.org/abs/2603.18856" target="_blank" rel="noopener">arXiv:2603.18856v2</a> (Galoaa*, Moezzi*, Bai, Ostadabbas · ACLab Northeastern) · <a href="https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/motion-o-2603-18856-repro" target="_blank" rel="noopener">Full Modal Repro</a> · <a href="https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/motion-o-2603-18856-workflow" target="_blank" rel="noopener">gr.Workflow</a></span>
+    <span>Natural clips &amp; masked adaptations: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> (© 2009 Tomasz Sienicki/tsca) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (Nesnad) · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> (Voltmetro) · Code: MIT · Reference tracks: RT-DETR-L + ByteTrack (manual QA; distinct from GT) · 0 MotionBench videos redistributed.</span>
+  </footer>
+</div>
+
+<!-- 64-Second Narrated Explainer Overview Modal -->
+<div class="vid-modal" id="vid-modal" role="dialog" aria-modal="true" aria-labelledby="vid-modal-title">
+  <div class="vid-modal-card">
+    <div class="vid-modal-head">
+      <div>
+        <div id="vid-modal-title" style="font-weight:750;font-size:13.5px;">Motion-o (arXiv:2603.18856) · 64-Second Narrated Overview</div>
+        <div class="sub">Visual walkthrough of MCoT tokens, r<sub>ground</sub> motion-masking, Modal 6×GPU evaluation scale, and H200 GRPO A/B runs</div>
+      </div>
+      <button class="vid-modal-close" id="close-overview-btn" type="button">✕ Close</button>
+    </div>
+    <video id="overview-vid" src="explainer_overview.mp4" controls playsinline preload="none"></video>
+  </div>
+</div>
+
+<script>
+const DIR_VEC = {
+  E:[1,0], SE:[0.707,0.707], S:[0,1], SW:[-0.707,0.707],
+  W:[-1,0], NW:[-0.707,-0.707], N:[0,-1], NE:[0.707,-0.707], STAT:[0,0]
+};
+const OBJ_PALETTE = ['#facc15', '#c084fc', '#fb7185', '#2dd4bf'];
+const ARM_LIST = [
+  { key: 'open_o3_video', name: 'Open-o3 Video (Baseline)', short: 'Baseline', canvasCol: '#94a3b8', txtVar: 'var(--arm-base-txt)' },
+  { key: 'open_o3_mcot_no_vg', name: 'Open-o3 + MCoT (no r_ground)', short: '+MCoT no-vg', canvasCol: '#f59e0b', txtVar: 'var(--arm-novg-txt)' },
+  { key: 'open_o3_mcot', name: 'Open-o3 + MCoT (+r_ground)', short: '+MCoT +vg', canvasCol: '#38bdf8', txtVar: 'var(--arm-vg-txt)' },
+];
+
+let DATA = null;
+const state = {
+  view: 'learn',
+  // Learn tab state
+  learnCaseId: 'real_bus_highway',
+  learnStep: 1,
+  learnPlaying: false,
+  learnTFrac: 0.55,
+  learnLayers: { boxes: true, trail: true, compass: true },
+  learnHighlight: 'all', // 'all' | 'obj' | 'pt0' | 'pt1' | 'pt2' | 'motion'
+  learnLockedHi: null,
+  calcMasked: { dir: 'STAT', speed: 'stationary', scale: 'stable' },
+  // Evidence tab state
+  evCaseId: 'real_bus_highway',
+  evArmKey: 'open_o3_mcot',
+  evTraceMode: 'real',
+  evMotIdx: 0,
+  evPlaying: false,
+  evTFrac: 0.50,
+};
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+// Fixed regex: works cleanly on HTML-escaped &quot; attributes!
+function highlightTrace(raw) {
+  let s = esc(raw);
+  s = s.replace(/&lt;motion\b(?:(?!&gt;).)*?&gt;/gi, m => {
+    const isStat = /dir=&quot;STAT&quot;/i.test(m);
+    return `<span class="${isStat ? 'hl-stat' : 'hl-mot'}">${m}</span>`;
+  });
+  s = s.replace(/(&lt;obj&gt;[\s\S]*?&lt;\/obj&gt;)/gi, '<span class="hl-obj">$1</span>');
+  s = s.replace(/(&lt;box&gt;[\s\S]*?&lt;\/box&gt;)/gi, '<span class="hl-box">$1</span>');
+  return s;
+}
+
+function getCase(id) {
+  return DATA.cases.find(c => c.case_id === id) || DATA.cases[0];
+}
+
+function caseDenoms(c) {
+  if (c && c.video_file) return [640, 360];
+  let maxX = 640, maxY = 360;
+  if (c && c.arms) {
+    Object.values(c.arms).forEach(arm => {
+      ['real', 'motion_masked'].forEach(m => {
+        (arm[m]?.parsed?.observations || []).forEach(o => {
+          const b = o.box || [];
+          if (b.length === 4) {
+            maxX = Math.max(maxX, b[0], b[2]);
+            maxY = Math.max(maxY, b[1], b[3]);
+          }
+        });
+      });
+    });
+  }
+  return [maxX * 1.05, maxY * 1.05];
+}
+
+function normBox(box, c) {
+  const mx = Math.max(...box);
+  if (mx <= 1.5) return box.map(v => Math.max(0, Math.min(1, v)));
+  const [dx, dy] = caseDenoms(c);
+  return [
+    Math.max(0, Math.min(1, box[0] / dx)),
+    Math.max(0, Math.min(1, box[1] / dy)),
+    Math.max(0, Math.min(1, box[2] / dx)),
+    Math.max(0, Math.min(1, box[3] / dy)),
+  ];
+}
+
+function nearestRefPoint(track, tSec) {
+  const pts = track.points || [];
+  if (!pts.length) return null;
+  let best = pts[0], bestD = Math.abs(pts[0].t - tSec);
+  for (let i = 1; i < pts.length; i++) {
+    const d = Math.abs(pts[i].t - tSec);
+    if (d < bestD) { best = pts[i]; bestD = d; }
+  }
+  return best;
+}
+
+function drawCompass(ctx, W, H, m0, fallbackLabel) {
+  const cx = W - 48, cy = H - 48, r = 32;
+  ctx.save();
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = 'bold 8.5px ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('N', cx, cy - r + 9);
+  ctx.fillText('S', cx, cy + r - 3);
+  ctx.fillText('E', cx + r - 7, cy + 3);
+  ctx.fillText('W', cx - r + 7, cy + 3);
+
+  if (m0) {
+    const v = DIR_VEC[m0.dir] || [0, 0];
+    if (m0.dir === 'STAT') {
+      ctx.fillStyle = '#f87171';
+      ctx.beginPath(); ctx.arc(cx, cy, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText('STAT', cx, cy + 18);
+    } else {
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + v[0] * (r - 10), cy + v[1] * (r - 10)); ctx.stroke();
+      ctx.fillStyle = '#4ade80';
+      ctx.beginPath(); ctx.arc(cx + v[0] * (r - 10), cy + v[1] * (r - 10), 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(`${m0.dir}·${m0.speed}`, cx, cy + 19);
+    }
+    const rawObj = (m0.obj || fallbackLabel || '').replace(/\s*\([^)]*\)/g, '').trim();
+    const objLbl = rawObj.slice(0, 18);
+    if (objLbl) {
+      ctx.font = 'bold 8.5px ui-monospace, monospace';
+      const lw = Math.max(66, ctx.measureText(objLbl).width + 10);
+      const lx = Math.min(W - lw - 4, Math.max(4, cx - lw / 2));
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      ctx.fillRect(lx, cy - r - 15, lw, 13);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(objLbl, lx + lw / 2, cy - r - 5);
+    }
+  } else {
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('NO TAG', cx, cy + 3);
+  }
+  ctx.restore();
+}
+
+// ============================================================================
+// TAB 1: LEARN THE PAPER (PEDAGOGICAL MODE)
+// ============================================================================
+function learnStopVideo() {
+  const vR = document.getElementById('learn-vid-real');
+  const vM = document.getElementById('learn-vid-mask');
+  vR.pause(); vM.pause();
+  state.learnPlaying = false;
+  document.getElementById('learn-play-btn').textContent = 'Play';
+}
+
+function syncLearnVideos(forceLoad = false) {
+  const c = getCase(state.learnCaseId);
+  const vR = document.getElementById('learn-vid-real');
+  const vM = document.getElementById('learn-vid-mask');
+  const dual = document.getElementById('learn-dual-stage');
+  const maskBox = document.getElementById('learn-mask-box');
+  const isDual = state.learnStep === 3;
+  dual.classList.toggle('single', !isDual);
+  maskBox.style.display = isDual ? 'flex' : 'none';
+
+  if (forceLoad || !vR.src.endsWith(c.video_file)) {
+    learnStopVideo();
+    vR.src = c.video_file;
+    vR.onloadedmetadata = () => {
+      const d = vR.duration || c.duration || 3.0;
+      if (isFinite(d)) vR.currentTime = state.learnTFrac * d;
+    };
+    vR.load();
+  }
+  if (forceLoad || !vM.src.endsWith(c.masked_video_file)) {
+    vM.src = c.masked_video_file;
+    vM.onloadedmetadata = () => {
+      const d = vM.duration || c.duration || 3.0;
+      if (isFinite(d)) vM.currentTime = state.learnTFrac * d;
+    };
+    vM.load();
+  }
+  const dur = (vR.readyState >= 1 && isFinite(vR.duration) && vR.duration > 0) ? vR.duration : (c.duration || 3.0);
+  if (!state.learnPlaying) {
+    if (vR.readyState >= 1) vR.currentTime = state.learnTFrac * dur;
+    if (isDual && vM.readyState >= 1) vM.currentTime = state.learnTFrac * dur;
+  }
+  drawLearnCanvas();
+}
+
+function drawLearnCanvas() {
+  const c = getCase(state.learnCaseId);
+  const vR = document.getElementById('learn-vid-real');
+  const cvs = document.getElementById('learn-cvs-real');
+  const ctx = cvs.getContext('2d');
+  const W = cvs.width, H = cvs.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const dur = (vR.readyState >= 1 && isFinite(vR.duration) && vR.duration > 0) ? vR.duration : (c.duration || 3.0);
+  const curT = state.learnTFrac * dur;
+  document.getElementById('learn-time-lbl').textContent = `t = ${curT.toFixed(2)}s / ${dur.toFixed(2)}s`;
+
+  const tracks = c.reference_tracks || [];
+  const showBoxes = state.learnStep === 1 || state.learnLayers.boxes;
+  const showTrail = state.learnStep >= 2 && state.learnLayers.trail;
+  const showCompass = state.learnStep >= 2 && state.learnLayers.compass;
+
+  tracks.forEach((tr, tidx) => {
+    const pts = tr.points || [];
+    if (!pts.length) return;
+    // Keyframes 0, mid, last
+    const kIdx = [0, Math.floor(pts.length / 2), pts.length - 1];
+
+    // Draw centroid trail (Step 2+)
+    if (showTrail && pts.length >= 2) {
+      ctx.save();
+      ctx.strokeStyle = (state.learnHighlight === 'motion') ? '#38bdf8' : '#facc15';
+      ctx.lineWidth = (state.learnHighlight === 'motion') ? 4 : 2.5;
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const [x1, y1, x2, y2] = p.box_norm;
+        const cx = (x1 + x2) * 0.5 * W, cy = (y1 + y2) * 0.5 * H;
+        if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+      });
+      ctx.stroke();
+      // Arrowhead at end
+      const pPrev = pts[Math.max(0, pts.length - 2)].box_norm;
+      const pEnd = pts[pts.length - 1].box_norm;
+      const x0 = (pPrev[0] + pPrev[2]) * 0.5 * W, y0 = (pPrev[1] + pPrev[3]) * 0.5 * H;
+      const x1 = (pEnd[0] + pEnd[2]) * 0.5 * W, y1 = (pEnd[1] + pEnd[3]) * 0.5 * H;
+      const ang = Math.atan2(y1 - y0, x1 - x0);
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x1 - 11 * Math.cos(ang - 0.45), y1 - 11 * Math.sin(ang - 0.45));
+      ctx.lineTo(x1 - 11 * Math.cos(ang + 0.45), y1 - 11 * Math.sin(ang + 0.45));
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    // Draw 3 ghost snapshot boxes + live current box
+    if (showBoxes) {
+      kIdx.forEach((pi, slot) => {
+        const p = pts[pi];
+        const [x1, y1, x2, y2] = p.box_norm;
+        const isHi = state.learnHighlight === `pt${slot}`;
+        ctx.save();
+        ctx.strokeStyle = isHi ? '#38bdf8' : tr.color;
+        ctx.globalAlpha = isHi ? 1.0 : 0.4;
+        ctx.lineWidth = isHi ? 3.5 : 1.5;
+        ctx.setLineDash(isHi ? [] : [4, 3]);
+        ctx.strokeRect(x1 * W, y1 * H, (x2 - x1) * W, (y2 - y1) * H);
+        ctx.restore();
+      });
+
+      const cur = nearestRefPoint(tr, curT);
+      if (cur) {
+        const [x1, y1, x2, y2] = cur.box_norm;
+        const rx = x1 * W, ry = y1 * H, rw = (x2 - x1) * W, rh = (y2 - y1) * H;
+        ctx.save();
+        ctx.strokeStyle = (state.learnHighlight === 'obj') ? '#38bdf8' : tr.color;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(rx, ry, rw, rh);
+        const lbl = `REF: ${tr.short_obj || tr.obj} @ ${cur.t.toFixed(2)}s`;
+        ctx.font = 'bold 11px ui-monospace, monospace';
+        const tw = ctx.measureText(lbl).width + 8;
+        const lx = Math.max(4, Math.min(rx, W - tw - 4));
+        const ly = Math.max(16, ry - 4);
+        ctx.fillStyle = 'rgba(15,23,42,0.86)';
+        ctx.fillRect(lx, ly - 12, tw, 15);
+        ctx.fillStyle = tr.color;
+        ctx.fillText(lbl, lx + 4, ly);
+        ctx.restore();
+      }
+    }
+  });
+
+  if (showCompass && tracks[0]) {
+    const mb = tracks[0].motion_bins;
+    drawCompass(ctx, W, H, { dir: mb.dir, speed: mb.speed, scale: mb.scale, obj: tracks[0].short_obj || tracks[0].obj });
+  }
+
+  document.getElementById('learn-pill-real').textContent = `ORIGINAL · STEP ${state.learnStep}`;
+
+  // Draw Masked canvas overlay in Step 3
+  if (state.learnStep === 3) {
+    const cvsM = document.getElementById('learn-cvs-mask');
+    const ctxM = cvsM.getContext('2d');
+    ctxM.clearRect(0, 0, W, H);
+    ctxM.fillStyle = 'rgba(220, 38, 38, 0.12)';
+    ctxM.fillRect(0, 0, W, H);
+    ctxM.fillStyle = 'rgba(15, 23, 42, 0.84)';
+    ctxM.fillRect(10, H - 28, 250, 20);
+    ctxM.fillStyle = '#fca5a5';
+    ctxM.font = 'bold 11px ui-monospace, monospace';
+    ctxM.fillText(state.learnTFrac < 0.5 ? 'FROZEN KEYFRAME #1 (t = 0.00s held)' : `FROZEN KEYFRAME #2 (t = ${(dur/2).toFixed(2)}s held)`, 16, H - 14);
+    drawCompass(ctxM, W, H, { ...state.calcMasked, obj: tracks[0]?.short_obj || tracks[0]?.obj || 'object' });
+  }
+}
+
+function renderLearnStepBody() {
+  const c = getCase(state.learnCaseId);
+  const tr = c.reference_tracks[0];
+  const mb = tr.motion_bins;
+  const pts = tr.points;
+  const p0 = pts[0], pm = pts[Math.floor(pts.length / 2)], p2 = pts[pts.length - 1];
+  const body = document.getElementById('learn-step-body');
+
+  document.getElementById('learn-stage-title').textContent = `Real Scene · ${c.short_label}`;
+  document.getElementById('learn-license-badge').textContent = c.license;
+  document.getElementById('learn-caption').innerHTML = `<b>Scene (${esc(c.license)}):</b> ${esc(c.scene_summary)} <span class="sub">(${esc(c.source_credit)})</span>`;
+
+  const stepNames = ['', '1. Where vs How', '2. MCoT Tokens', '3. r_ground Reward', '4. SFT → GSPO'];
+  document.getElementById('learn-step-counter').textContent = `Step ${state.learnStep} of 4`;
+  document.getElementById('learn-prev').disabled = state.learnStep === 1;
+  document.getElementById('learn-next').textContent = state.learnStep < 4 ? `Next: ${stepNames[state.learnStep + 1]} →` : 'Open Tab 2: Inspect Real Checkpoints →';
+
+  document.querySelectorAll('#learn-stepper .pill').forEach(b => {
+    b.classList.toggle('step-active', Number(b.dataset.step) === state.learnStep);
+  });
+
+  if (state.learnStep === 1) {
+    body.innerHTML = `
+      <div class="callout">
+        <b>The Problem: Snapshot Grounding Leaves Motion Implicit.</b><br/>
+        Prior reasoning VLMs such as <code>Open-o3-Video</code> ground <i>where</i> an object appears at discrete timestamps using <code>&lt;obj&gt;&lt;box&gt;&lt;t&gt;</code>. That tells you snapshots, but never forces the model to state <i>how</i> the object moved between frames—so a model can often guess multiple-choice answers from static posture or background priors.
+      </div>
+      <div class="token-stream">
+        <div class="sub" style="margin-bottom:4px;">Standard VLM snapshot chain (no explicit motion summary):</div>
+        At <span class="tok-chip tok-box" data-hi="pt0" data-t="${p0.t}">&lt;obj&gt;${esc(tr.obj)}&lt;/obj&gt;&lt;box&gt;[${p0.box_px.map(Math.round).join(',')}]&lt;/box&gt;at&lt;t&gt;${p0.t.toFixed(2)}&lt;/t&gt;s</span>,
+        then <span class="tok-chip tok-box" data-hi="pt1" data-t="${pm.t}">&lt;box&gt;[${pm.box_px.map(Math.round).join(',')}]&lt;/box&gt;at&lt;t&gt;${pm.t.toFixed(2)}&lt;/t&gt;s</span>,
+        and <span class="tok-chip tok-box" data-hi="pt2" data-t="${p2.t}">&lt;box&gt;[${p2.box_px.map(Math.round).join(',')}]&lt;/box&gt;at&lt;t&gt;${p2.t.toFixed(2)}&lt;/t&gt;s</span>.
+      </div>
+      <div class="callout green">
+        <b>Try it:</b> Click any timestamp chip above or press <b>Play</b> on the left. Notice how the green reference box moves and changes size—now click <b>Next: 2. MCoT Tokens</b> to see how Motion-o turns that track into structured motion tokens.
+      </div>`;
+  } else if (state.learnStep === 2) {
+    body.innerHTML = `
+      <div class="callout">
+        <b>Motion Chain-of-Thought (MCoT, Sec. 3.2):</b> After grounding an object across ≥2 timestamps, Motion-o summarizes its centroid displacement <code>Δc</code> and box-area ratio into a self-closing <code>&lt;motion/&gt;</code> tag with three discrete attributes: <b>direction</b> (8 compass bins + <code>STAT</code>), <b>speed</b> (normalized by box diagonal), and <b>scale</b> (<code>log(A_last/A_first) &gt; ±0.15</code>).
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;">
+        <label><input type="checkbox" id="chk-boxes" ${state.learnLayers.boxes ? 'checked' : ''}/> Reference Boxes</label>
+        <label><input type="checkbox" id="chk-trail" ${state.learnLayers.trail ? 'checked' : ''}/> Centroid Trail (Δc)</label>
+        <label><input type="checkbox" id="chk-compass" ${state.learnLayers.compass ? 'checked' : ''}/> Motion Compass</label>
+      </div>
+      <div class="token-stream">
+        <div class="sub" style="margin-bottom:4px;">Hover any token to spotlight its geometry; click a timestamp token to jump to that frame:</div>
+        &lt;think&gt; Tracked <span class="tok-chip tok-obj" data-hi="obj">${esc('<obj>' + tr.obj + '</obj>')}</span> across
+        <span class="tok-chip tok-box" data-hi="pt0" data-t="${p0.t}">&lt;box&gt;[${p0.box_px.map(Math.round).join(',')}]&lt;/box&gt;@${p0.t.toFixed(2)}s</span> →
+        <span class="tok-chip tok-box" data-hi="pt1" data-t="${pm.t}">&lt;box&gt;[${pm.box_px.map(Math.round).join(',')}]&lt;/box&gt;@${pm.t.toFixed(2)}s</span> →
+        <span class="tok-chip tok-box" data-hi="pt2" data-t="${p2.t}">&lt;box&gt;[${p2.box_px.map(Math.round).join(',')}]&lt;/box&gt;@${p2.t.toFixed(2)}s</span><br/>
+        <span class="tok-chip tok-mot" data-hi="motion">&lt;motion obj="${esc(tr.obj)}" dir="${mb.dir}" speed="${mb.speed}" scale="${mb.scale}"/&gt;</span> &lt;/think&gt;
+      </div>
+      <div class="eq-box" style="text-align:left;font-size:11px;">
+        <b>Measured on this track:</b> Δx = <code>${mb.dx_px}px</code>, Δy = <code>${mb.dy_px}px</code> → <b>dir="${mb.dir}"</b> ·
+        norm_speed = <code>${mb.norm_speed} diag/s</code> → <b>speed="${mb.speed}"</b> ·
+        area ratio = <code>${mb.area_ratio}×</code> (log = <code>${mb.log_area_ratio}</code>) → <b>scale="${mb.scale}"</b>
+      </div>`;
+    ['boxes', 'trail', 'compass'].forEach(k => {
+      const el = document.getElementById('chk-' + k);
+      if (el) el.onchange = () => { state.learnLayers[k] = el.checked; drawLearnCanvas(); };
+    });
+  } else if (state.learnStep === 3) {
+    const rD = mb.dir !== state.calcMasked.dir ? 1 : 0;
+    const rS = mb.speed !== state.calcMasked.speed ? 1 : 0;
+    const rC = mb.scale !== state.calcMasked.scale ? 1 : 0;
+    const score = (0.5 * rD + 0.3 * rS + 0.2 * rC).toFixed(2);
+    const sCls = Number(score) >= 0.8 ? 'green' : (Number(score) >= 0.3 ? 'amber' : 'red');
+    body.innerHTML = `
+      <div class="callout">
+        <b>Motion Grounding Reward (r<sub>ground</sub>, Sec. 3.3 Eq. 7):</b> How do you verify a model truly <i>watched</i> the motion instead of guessing from text? Motion-o runs a second forward pass on a <b>motion-masked video</b> (freezing frames across the motion span, shown right) and rewards the model only if its <code>&lt;motion/&gt;</code> tag <b>changes</b> when motion disappears.
+      </div>
+      <div class="eq-box">
+        r<sub>ground</sub> = <b>0.5</b>·𝟙[d ≠ d'] + <b>0.3</b>·𝟙[s ≠ s'] + <b>0.2</b>·𝟙[c ≠ c']
+        <div class="sub" style="margin-top:2px;">Paper Eq. (7) indicator sum; exact code weights W<sub>D</sub>=0.5, W<sub>S</sub>=0.3, W<sub>C</sub>=0.2 in <code>motion_reward_v3.py</code></div>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <span class="sub"><b>Formula simulator presets:</b></span>
+        <button class="pill" id="pre-grounded">All Changed (STAT)</button>
+        <button class="pill" id="pre-partial">Partial Change</button>
+        <button class="pill" id="pre-shortcut">Unchanged (Shortcut)</button>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-col"><b>Direction (0.5)</b><div class="sub">Orig d = <code>${mb.dir}</code></div>
+          <select id="sel-d">${['STAT','N','NE','E','SE','S','SW','W','NW'].map(v=>`<option value="${v}" ${state.calcMasked.dir===v?'selected':''}>Masked d'=${v}</option>`).join('')}</select>
+        </div>
+        <div class="calc-col"><b>Speed (0.3)</b><div class="sub">Orig s = <code>${mb.speed}</code></div>
+          <select id="sel-s">${['stationary','slow','moderate','fast'].map(v=>`<option value="${v}" ${state.calcMasked.speed===v?'selected':''}>Masked s'=${v}</option>`).join('')}</select>
+        </div>
+        <div class="calc-col"><b>Scale (0.2)</b><div class="sub">Orig c = <code>${mb.scale}</code></div>
+          <select id="sel-c">${['stable','approaching','receding'].map(v=>`<option value="${v}" ${state.calcMasked.scale===v?'selected':''}>Masked c'=${v}</option>`).join('')}</select>
+        </div>
+      </div>
+      <div class="callout ${sCls}">
+        <b>Simulated r<sub>ground</sub> = 0.5(${rD}) + 0.3(${rS}) + 0.2(${rC}) = <code>${score}</code></b> —
+        ${Number(score) >= 0.8 ? 'Pedagogical simulation: attribute shifts maximize the r_ground proxy score (a necessary sensitivity signal, though not alone proof of full causal grounding).' : (Number(score) === 0 ? 'Shortcut pattern: the motion claim stayed identical even on frozen frames (zero grounding reward).' : 'Partial shift: only some motion attributes changed under frame freezing.')}
+      </div>`;
+    document.getElementById('sel-d').onchange = e => { state.calcMasked.dir = e.target.value; renderLearnStepBody(); drawLearnCanvas(); };
+    document.getElementById('sel-s').onchange = e => { state.calcMasked.speed = e.target.value; renderLearnStepBody(); drawLearnCanvas(); };
+    document.getElementById('sel-c').onchange = e => { state.calcMasked.scale = e.target.value; renderLearnStepBody(); drawLearnCanvas(); };
+    document.getElementById('pre-grounded').onclick = () => { state.calcMasked = { dir: 'STAT', speed: 'stationary', scale: 'stable' }; renderLearnStepBody(); drawLearnCanvas(); };
+    document.getElementById('pre-partial').onclick = () => { state.calcMasked = { dir: mb.dir, speed: 'stationary', scale: 'stable' }; renderLearnStepBody(); drawLearnCanvas(); };
+    document.getElementById('pre-shortcut').onclick = () => { state.calcMasked = { dir: mb.dir, speed: mb.speed, scale: mb.scale }; renderLearnStepBody(); drawLearnCanvas(); };
+  } else {
+    body.innerHTML = `
+      <div class="callout">
+        <b>Two-Stage Training Pipeline (Sec. 3.3, Eq. 3–6):</b> Motion-o starts from <code>Qwen2.5-VL-7B</code> / <code>Open-o3-Video</code> and trains in two stages:
+      </div>
+      <div class="eq-box" style="text-align:left;line-height:1.55;">
+        <b>Stage 1 — Supervised Fine-Tuning (SFT):</b> Cross-entropy on motion-augmented STGR data. Teaches strict <code>&lt;think&gt;/&lt;answer&gt;</code>, <code>&lt;obj&gt;&lt;box&gt;&lt;t&gt;</code>, and <code>&lt;motion/&gt;</code> schema.<br/>
+        <b>Stage 2 — RL via GSPO (Group Sequence Policy Optimization):</b> Samples K rollouts per video and optimizes:<br/>
+        <code>r(x,y) = r<sub>acc</sub> + r<sub>fmt</sub> + r<sub>t</sub> + r<sub>s</sub> + r<sub>traj</sub> + r<sub>ground</sub></code><br/>
+        where <code>r<sub>traj</sub> = r<sub>dir</sub> + r<sub>speed</sub> + r<sub>scale</sub></code> (with 0.5 adjacency partial credit).
+      </div>
+      <table class="mini">
+        <thead><tr><th>Model Arm in Paper Table 2</th><th>SFT</th><th>r<sub>traj</sub></th><th>r<sub>ground</sub></th><th class="num">Claimed MotionBench</th></tr></thead>
+        <tbody>
+          <tr><td><b>Open-o3 Video</b> (Baseline)</td><td>—</td><td>—</td><td>—</td><td class="num">45.0%</td></tr>
+          <tr><td><b>Open-o3 + MCoT (no r<sub>ground</sub>)</b></td><td>✓</td><td>✓</td><td>—</td><td class="num">60.0% (+15.0)</td></tr>
+          <tr><td><b>Open-o3 + MCoT (+r<sub>ground</sub>)</b></td><td>✓</td><td>✓</td><td>✓</td><td class="num"><b>63.0% (+18.0)</b></td></tr>
+        </tbody>
+      </table>
+      <div class="callout green">
+        <b>Now you know the entire Motion-o method!</b> Switch to <b>Tab 2 (Inspect the Evidence)</b> to inspect all three released checkpoints on this <i>exact same ${esc(c.short_label.replace(' (Real)', '').replace(' (CC0)', ''))} clip</i> and see what they actually output.
+      </div>`;
+  }
+
+  // Bind interactive token chips
+  body.querySelectorAll('.tok-chip').forEach(ch => {
+    const activate = () => {
+      state.learnLockedHi = ch.dataset.hi || 'all';
+      state.learnHighlight = state.learnLockedHi;
+      body.querySelectorAll('.tok-chip').forEach(x => x.classList.toggle('active', x === ch));
+      if (ch.dataset.t !== undefined) {
+        learnStopVideo();
+        const dur = c.duration || 3.0;
+        state.learnTFrac = Math.max(0, Math.min(1, Number(ch.dataset.t) / dur));
+        document.getElementById('learn-slider').value = Math.round(state.learnTFrac * 100);
+        syncLearnVideos(false);
+      } else {
+        drawLearnCanvas();
+      }
+    };
+    ch.onclick = activate;
+    ch.onmouseenter = () => { state.learnHighlight = ch.dataset.hi || 'all'; drawLearnCanvas(); };
+    ch.onmouseleave = () => { state.learnHighlight = state.learnLockedHi || 'all'; drawLearnCanvas(); };
+  });
+}
+
+// ============================================================================
+// TAB 2: INSPECT THE EVIDENCE (REAL 3-CHECKPOINT PREDICTIONS)
+// ============================================================================
+function evStopVideo() {
+  const vR = document.getElementById('ev-vid-real');
+  const vM = document.getElementById('ev-vid-mask');
+  vR.pause(); vM.pause();
+  state.evPlaying = false;
+  updateEvPlayBtnLabel();
+}
+
+function updateEvPlayBtnLabel() {
+  const c = getCase(state.evCaseId);
+  const btn = document.getElementById('ev-play-btn');
+  if (!c.video_file) {
+    btn.textContent = 'Step t';
+  } else {
+    btn.textContent = state.evPlaying ? 'Pause' : 'Play';
+  }
+}
+
+function drawEvidenceCanvas(canvasId, c, arm, modeKey, tFrac, dur) {
+  const cvs = document.getElementById(canvasId);
+  const ctx = cvs.getContext('2d');
+  const W = cvs.width, H = cvs.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const rec = c.arms[arm.key][modeKey];
+  const obs = rec.parsed.observations || [];
+  const mots = rec.parsed.motions || [];
+  const curT = tFrac * dur;
+
+  // MotionBench metadata-only background grid (notice placed at bottom-left, away from top-right badge!)
+  if (!c.video_file) {
+    ctx.fillStyle = '#060a14';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(148,163,184,0.14)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y <= H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(148,163,184,0.72)';
+    ctx.font = '11px ui-monospace, monospace';
+    ctx.fillText('Relative [0,1] trajectory canvas (MotionBench raw video omitted per license)', 12, H - 12);
+  } else if (modeKey === 'motion_masked') {
+    ctx.fillStyle = 'rgba(220, 38, 38, 0.12)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+    ctx.fillRect(8, H - 24, 210, 18);
+    ctx.fillStyle = '#fca5a5';
+    ctx.font = 'bold 10px ui-monospace, monospace';
+    ctx.fillText(tFrac < 0.5 ? 'FROZEN KEYFRAME #1 (t=0.0s)' : `FROZEN KEYFRAME #2 (t=${(dur/2).toFixed(1)}s)`, 12, H - 11);
+  }
+
+  // 1. Draw Verified Reference Tracks in GREEN (real mode shows live box at curT; masked shows frozen keyframe box!)
+  const refT = modeKey === 'motion_masked' ? (tFrac < 0.5 ? 0.0 : dur * 0.5) : curT;
+  (c.reference_tracks || []).forEach(tr => {
+    const pts = tr.points || [];
+    if (pts.length >= 2 && modeKey === 'real') {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.45)';
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const [x1, y1, x2, y2] = p.box_norm;
+        const cx = (x1 + x2) * 0.5 * W, cy = (y1 + y2) * 0.5 * H;
+        if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+      });
+      ctx.stroke();
+      ctx.restore();
+    }
+    const near = nearestRefPoint(tr, refT);
+    if (near) {
+      const [x1, y1, x2, y2] = near.box_norm;
+      ctx.save();
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 3]);
+      ctx.strokeRect(x1 * W, y1 * H, (x2 - x1) * W, (y2 - y1) * H);
+      const lbl = `REF: ${tr.short_obj || tr.obj}`;
+      ctx.font = 'bold 10px ui-monospace, monospace';
+      const tw = ctx.measureText(lbl).width + 6;
+      const lx = Math.max(4, Math.min(x1 * W, W - tw - 4));
+      const ly = Math.min(H - 6, y2 * H + 12);
+      ctx.fillStyle = 'rgba(15,23,42,0.86)';
+      ctx.fillRect(lx, ly - 10, tw, 12);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillText(lbl, lx + 3, ly);
+      ctx.restore();
+    }
+  });
+
+  // 2. Group predicted observations PER DISTINCT OBJECT (fixes Camera Motion multi-object mixing bug!)
+  const byObj = new Map();
+  obs.forEach((o, idx) => {
+    const key = (o.obj || 'object').toLowerCase().trim();
+    if (!byObj.has(key)) byObj.set(key, []);
+    byObj.get(key).push({ ...o, idx });
+  });
+
+  // Pick single nearest timestamp per object for clean non-overlapping label
+  let objColorIdx = 0;
+  const usedLabelYs = [];
+  byObj.forEach((list, objKey) => {
+    const trailCol = OBJ_PALETTE[objColorIdx % OBJ_PALETTE.length];
+    objColorIdx++;
+    // Find nearest observation to curT
+    let bestIdx = 0, bestDist = Infinity;
+    list.forEach((o, i) => {
+      const d = Math.abs((o.t || 0) - curT);
+      if (d < bestDist) { bestDist = d; bestIdx = i; }
+    });
+
+    const centers = [];
+    list.forEach((o, i) => {
+      const [x1, y1, x2, y2] = normBox(o.box, c);
+      const rx = x1 * W, ry = y1 * H, rw = (x2 - x1) * W, rh = (y2 - y1) * H;
+      const isActive = (i === bestIdx);
+      ctx.save();
+      ctx.strokeStyle = byObj.size > 1 ? trailCol : arm.canvasCol;
+      ctx.globalAlpha = isActive ? 0.96 : 0.32;
+      ctx.lineWidth = isActive ? 3 : 1.5;
+      ctx.strokeRect(rx, ry, rw, rh);
+      if (isActive) {
+        let ly = Math.max(15, ry - 4);
+        // Prevent overlapping text labels
+        while (usedLabelYs.some(py => Math.abs(py - ly) < 14)) ly += 15;
+        usedLabelYs.push(ly);
+        const lbl = `PRED: ${o.obj} @ ${o.t}s`;
+        ctx.font = 'bold 10px ui-monospace, monospace';
+        const tw = ctx.measureText(lbl).width + 6;
+        ctx.fillStyle = 'rgba(15,23,42,0.88)';
+        ctx.fillRect(Math.min(rx, W - tw - 4), ly - 10, tw, 13);
+        ctx.fillStyle = byObj.size > 1 ? trailCol : arm.canvasCol;
+        ctx.fillText(lbl, Math.min(rx, W - tw - 4) + 3, ly);
+      }
+      ctx.restore();
+      centers.push([rx + rw / 2, ry + rh / 2]);
+    });
+
+    // Draw centroid trail strictly within this single object
+    if (centers.length >= 2) {
+      ctx.save();
+      ctx.strokeStyle = trailCol;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      centers.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+      ctx.stroke();
+      ctx.restore();
+    }
+  });
+
+  // 3. Draw motion compass with selectable object index when multiple <motion/> tags exist
+  const mActive = mots.length ? (mots[Math.min(state.evMotIdx, mots.length - 1)] || mots[0]) : null;
+  drawCompass(ctx, W, H, mActive, obs[0]?.obj || '');
+}
+
+function syncEvVideos(forceLoad = false) {
+  const c = getCase(state.evCaseId);
+  const vR = document.getElementById('ev-vid-real');
+  const vM = document.getElementById('ev-vid-mask');
+  const dual = document.getElementById('ev-dual-stage');
+  const maskCol = document.getElementById('ev-mask-col');
+  const hasVid = Boolean(c.video_file);
+
+  dual.classList.toggle('single', !hasVid);
+  maskCol.style.display = hasVid ? 'flex' : 'none';
+  vR.style.display = hasVid ? 'block' : 'none';
+  vM.style.display = hasVid ? 'block' : 'none';
+
+  if (hasVid) {
+    if (forceLoad || !vR.src.endsWith(c.video_file)) {
+      evStopVideo();
+      vR.src = c.video_file;
+      vR.onloadedmetadata = () => {
+        const d = vR.duration || c.duration || 3.0;
+        if (isFinite(d)) vR.currentTime = state.evTFrac * d;
+      };
+      vR.load();
+    }
+    if (forceLoad || !vM.src.endsWith(c.masked_video_file)) {
+      vM.src = c.masked_video_file;
+      vM.onloadedmetadata = () => {
+        const d = vM.duration || c.duration || 3.0;
+        if (isFinite(d)) vM.currentTime = state.evTFrac * d;
+      };
+      vM.load();
+    }
+    const dur = (vR.readyState >= 1 && isFinite(vR.duration) && vR.duration > 0) ? vR.duration : (c.duration || 3.0);
+    if (!state.evPlaying) {
+      if (vR.readyState >= 1) vR.currentTime = state.evTFrac * dur;
+      if (vM.readyState >= 1) vM.currentTime = state.evTFrac * dur;
+    }
+  } else {
+    evStopVideo();
+  }
+  drawEvStage();
+}
+
+function drawEvStage() {
+  const c = getCase(state.evCaseId);
+  const arm = ARM_LIST.find(a => a.key === state.evArmKey);
+  const vR = document.getElementById('ev-vid-real');
+  const dur = (c.video_file && vR.readyState >= 1 && isFinite(vR.duration) && vR.duration > 0) ? vR.duration : (c.duration || 3.0);
+
+  document.getElementById('ev-time-lbl').textContent = `t = ${(state.evTFrac * dur).toFixed(2)}s / ${dur.toFixed(2)}s`;
+  document.getElementById('ev-cap-real').textContent = c.video_file ? 'Original Video (16f)' : `MotionBench Relative Canvas (${state.evTraceMode === 'real' ? 'Real' : 'Masked'} trace)`;
+  document.getElementById('ev-pill-real').textContent = `${c.video_file ? 'REAL' : state.evTraceMode.toUpperCase()} · ${arm.short}`;
+
+  const rRec = c.video_file ? c.arms[arm.key].real : c.arms[arm.key][state.evTraceMode];
+  const mRec = c.arms[arm.key].motion_masked;
+  const pr = document.getElementById('ev-pred-real');
+  pr.textContent = `Pred: ${rRec.pred || '-'} (${rRec.correct ? 'OK' : 'Wrong'})`;
+  pr.className = `badge ${rRec.correct ? 'badge-green' : 'badge-red'}`;
+  const pm = document.getElementById('ev-pred-mask');
+  pm.textContent = `Pred: ${mRec.pred || '-'} (${mRec.correct ? 'OK' : 'Wrong'})`;
+  pm.className = `badge ${mRec.correct ? 'badge-amber' : 'badge-red'}`;
+
+  if (c.video_file) {
+    drawEvidenceCanvas('ev-cvs-real', c, arm, 'real', state.evTFrac, dur);
+    drawEvidenceCanvas('ev-cvs-mask', c, arm, 'motion_masked', state.evTFrac, dur);
+  } else {
+    drawEvidenceCanvas('ev-cvs-real', c, arm, state.evTraceMode, state.evTFrac, dur);
+  }
+}
+
+function renderEvidence() {
+  const c = getCase(state.evCaseId);
+  const arm = ARM_LIST.find(a => a.key === state.evArmKey);
+  const armObj = c.arms[arm.key];
+  const rg = armObj.r_ground_score;
+
+  document.querySelectorAll('#ev-case-pills .pill').forEach(x => x.classList.toggle('active', x.dataset.case === state.evCaseId));
+  document.getElementById('ev-question').textContent = c.question;
+  document.getElementById('ev-gt-badge').innerHTML =
+    `GT: <b>${esc(c.gt_answer)}</b> · r<sub>ground</sub>(Eq.7): <b>${rg === null || rg === undefined ? 'n/a' : rg.toFixed(2)}</b>`;
+  document.getElementById('ev-diagnosis').innerHTML =
+    `<b>What's happening (${esc(arm.name)}):</b> ${esc(armObj.diagnosis)}`;
+
+  const sl = document.getElementById('ev-src-link');
+  if (c.source_url) {
+    sl.href = c.source_url;
+    sl.textContent = c.group === 'motionbench' ? 'Open clip on MotionBench ↗' : `${c.license} source ↗`;
+    sl.style.display = 'inline';
+  } else {
+    sl.style.display = 'none';
+  }
+
+  const stack = document.getElementById('ev-arms-stack');
+  stack.innerHTML = ARM_LIST.map(a => {
+    const ao = c.arms[a.key];
+    const rec = ao[state.evTraceMode];
+    const obs = rec.parsed.observations || [];
+    const uniq = new Set(obs.map(o => o.box.map(v => Math.round(v)).join(','))).size;
+    const mots = rec.parsed.motions || [];
+    const motBadge = mots.length
+      ? mots.slice(0, 3).map((m, mi) => {
+          const isSelMot = state.evArmKey === a.key && Math.min(state.evMotIdx, mots.length - 1) === mi;
+          const objTag = mots.length > 1 && m.obj ? `${m.obj}: ` : '';
+          return `<span class="badge ${m.dir === 'STAT' ? 'badge-red' : 'badge-green'} mot-pick" data-arm="${a.key}" data-mi="${mi}" title="Click to inspect this object on the compass" style="cursor:pointer;${isSelMot ? 'outline:1.5px solid var(--accent);' : ''}">${esc(objTag)}${esc(m.dir)}·${esc(m.speed)}·${esc(m.scale)}</span>`;
+        }).join(' ')
+      : '<span class="badge badge-blue">no &lt;motion/&gt; tag</span>';
+    const copiedBadge = (obs.length >= 2 && uniq === 1) ? '<span class="badge badge-amber">copied static box</span>' : '';
+    const rgBadge = ao.r_ground_score !== null && ao.r_ground_score !== undefined
+      ? `<span class="badge ${ao.r_ground_score === 0 ? 'badge-red' : 'badge-green'}">r_ground=${ao.r_ground_score.toFixed(2)}</span>`
+      : '';
+    return `
+      <div class="arm-card ${state.evArmKey === a.key ? 'selected' : ''}" data-arm="${a.key}">
+        <div class="arm-head">
+          <span class="arm-name" style="color:${a.txtVar}">${esc(a.name)}</span>
+          <span class="badge ${rec.correct ? 'badge-green' : 'badge-red'}">${state.evTraceMode === 'real' ? 'Real' : 'Masked'}: ${esc(rec.pred || '-')} (${rec.correct ? 'Correct' : 'Wrong'})</span>
+        </div>
+        <div class="arm-metrics">
+          ${motBadge} ${rgBadge} ${copiedBadge}
+          <span>Boxes: <b>${obs.length}</b> (${uniq} uniq)</span>
+        </div>
+        <div class="trace-text">${highlightTrace(rec.raw_output || '')}</div>
+      </div>`;
+  }).join('');
+
+  stack.querySelectorAll('.arm-card').forEach(el => {
+    el.onclick = () => { state.evArmKey = el.dataset.arm; state.evMotIdx = 0; renderEvidence(); };
+  });
+  stack.querySelectorAll('.mot-pick').forEach(el => {
+    el.onclick = e => {
+      e.stopPropagation();
+      state.evArmKey = el.dataset.arm;
+      state.evMotIdx = Number(el.dataset.mi) || 0;
+      renderEvidence();
+    };
+  });
+  updateEvPlayBtnLabel();
+  syncEvVideos(false);
+}
+
+// ============================================================================
+// TAB 3: FULL 4,018 BENCHMARK & FORENSICS
+// ============================================================================
+function renderForensic() {
+  const res = DATA.results;
+  const cats = Object.keys(res.arms.open_o3_video.by_category).sort();
+  const rows = cats.map(c => ({
+    label: c.replace('Location-related ', 'Loc. ').replace('Motion-related Objects', 'Motion Objects'),
+    full: c,
+    n: res.arms.open_o3_video.by_category[c].n,
+    b: res.arms.open_o3_video.by_category[c].acc_upstream,
+    nv: res.arms.open_o3_mcot_no_vg.by_category[c].acc_upstream,
+    vg: res.arms.open_o3_mcot.by_category[c].acc_upstream,
+  }));
+  rows.push({
+    label: 'OVERALL', full: 'Overall (Micro, n=4,018)', n: 4018,
+    b: res.measured.open_o3_video, nv: res.measured.open_o3_mcot_no_vg, vg: res.measured.open_o3_mcot,
+  });
+
+  const svgW = 640, svgH = 200, padL = 36, padB = 32, padT = 14, padR = 10;
+  const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
+  const grpW = plotW / rows.length, barW = Math.min(16, grpW / 4.2);
+
+  let bars = '';
+  for (let g = 0; g <= 80; g += 20) {
+    const y = padT + plotH * (1 - g / 85);
+    bars += `<line x1="${padL}" y1="${y}" x2="${svgW-padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12" />`;
+    bars += `<text x="${padL-5}" y="${y+3}" font-size="9.5" text-anchor="end" fill="currentColor" fill-opacity="0.55">${g}%</text>`;
+  }
+  const y63 = padT + plotH * (1 - 63 / 85), y45 = padT + plotH * (1 - 45 / 85);
+  bars += `<line x1="${padL}" y1="${y63}" x2="${svgW-padR}" y2="${y63}" stroke="#38bdf8" stroke-dasharray="4 3" stroke-opacity="0.7" />`;
+  bars += `<line x1="${padL}" y1="${y45}" x2="${svgW-padR}" y2="${y45}" stroke="#f87171" stroke-dasharray="4 3" stroke-opacity="0.7" />`;
+
+  rows.forEach((r, i) => {
+    const cx = padL + i * grpW + grpW / 2;
+    [{ v: r.b, col: '#94a3b8' }, { v: r.nv, col: '#f59e0b' }, { v: r.vg, col: '#38bdf8' }].forEach((item, j) => {
+      const h = (item.v / 85) * plotH;
+      bars += `<rect x="${cx + (j - 1.5) * (barW + 2)}" y="${padT + plotH - h}" width="${barW}" height="${h}" rx="2.5" fill="${item.col}" />`;
+    });
+    bars += `<text x="${cx}" y="${svgH-12}" font-size="9.5" font-weight="${r.label==='OVERALL'?'700':'500'}" text-anchor="middle" fill="currentColor">${esc(r.label)}</text>`;
+  });
+
+  document.getElementById('cat-chart').innerHTML = `
+    <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%;height:auto;display:block">${bars}</svg>
+    <div class="sub" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2px;">
+      <span><b style="color:#94a3b8">■</b> Open-o3 Video (58.31%)</span>
+      <span><b style="color:#f59e0b">■</b> +MCoT no-vg (58.06%)</span>
+      <span><b style="color:#38bdf8">■</b> +MCoT +vg (58.21%)</span>
+      <span><b style="color:#f87171">┄</b> Paper Base (45%)</span>
+      <span><b style="color:#38bdf8">┄</b> Paper +vg (63%)</span>
+    </div>`;
+
+  document.getElementById('cat-table').innerHTML = `
+    <thead><tr><th>Category</th><th class="num">N</th><th class="num">Base</th><th class="num">no-vg</th><th class="num">+vg</th><th class="num">Δ (+vg−Base)</th></tr></thead>
+    <tbody>${rows.map(r => `
+      <tr style="${r.label==='OVERALL'?'font-weight:700':''}">
+        <td>${esc(r.full)}</td><td class="num">${r.n}</td>
+        <td class="num">${r.b.toFixed(2)}%</td><td class="num">${r.nv.toFixed(2)}%</td><td class="num">${r.vg.toFixed(2)}%</td>
+        <td class="num">${(r.vg - r.b >= 0 ? '+' : '') + (r.vg - r.b).toFixed(2)}</td>
+      </tr>`).join('')}</tbody>`;
+
+  const wa = DATA.weight_audit;
+  const wRows = [
+    { label: 'SFT + GRPO (Base → +MCoT no-vg)', l2: wa.open_o3_video__vs__open_o3_mcot_no_vg.global_l2_diff, max: wa.open_o3_video__vs__open_o3_mcot_no_vg.max_abs_diff, pct: 100, col: '#f59e0b' },
+    { label: 'SFT + GRPO (Base → +MCoT +vg)', l2: wa.open_o3_video__vs__open_o3_mcot.global_l2_diff, max: wa.open_o3_video__vs__open_o3_mcot.max_abs_diff, pct: 100, col: '#38bdf8' },
+    { label: 'GRPO r_ground delta (no-vg → +vg)', l2: wa.open_o3_mcot_no_vg__vs__open_o3_mcot.global_l2_diff, max: wa.open_o3_mcot_no_vg__vs__open_o3_mcot.max_abs_diff, pct: 1.6, col: '#f87171' },
+  ];
+  document.getElementById('weight-bars').innerHTML = wRows.map(w => `
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:11.2px;margin-bottom:2px;">
+        <span><b>${esc(w.label)}</b></span>
+        <span>L2=<code>${w.l2.toFixed(4)}</code> · max |Δw|=<code>${w.max.toFixed(6)}</code></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${w.pct}%;background:${w.col}"></div></div>
+    </div>`).join('');
+
+  const g = DATA.grpo_ablation;
+  document.getElementById('grpo-patch-box').innerHTML =
+    `<b>Constructive 42-Step GRPO A/B Patch Verified on Modal H200 (0 video overlap, n=${g.n_eval_heldout} held-out):</b> ` +
+    `From <b>${g.pre_acc.toFixed(1)}% pre-GRPO</b>, pure-BF16 <code>lr=5e-7</code> control stalled at <code>L2=${g.control_l2.toFixed(5)}</code> (<b>${g.control_acc.toFixed(1)}%</b>). ` +
+    `Switching to <b>FP32 master LoRA + <code>lr=2e-5</code> + dense geom reward</b> achieved <b>314×</b> larger delta (<code>L2=${g.patch_l2.toFixed(3)}</code>), ` +
+    `<b>${g.patch_acc.toFixed(1)}%</b> unseen acc (<b>+6.7 pts vs pre-GRPO / +8.3 pts vs control</b>), and higher mask-flip sensitivity (<b>${g.pre_mask_flip.toFixed(0)}%→${g.patch_mask_flip.toFixed(0)}%</b>)—confirming SFT STAT balance must be fixed before on-policy RL.`;
+}
+
+// ============================================================================
+// INIT & NATIVE VIDEO SYNC EVENTS
+// ============================================================================
+function switchView(viewName) {
+  learnStopVideo();
+  evStopVideo();
+  state.view = viewName;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewName));
+  if (viewName === 'learn') { renderLearnStepBody(); syncLearnVideos(false); }
+  if (viewName === 'evidence') { renderEvidence(); }
+}
+
+async function init() {
+  try {
+    const resp = await fetch('data.json');
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} loading data.json`);
+    DATA = await resp.json();
+  } catch (err) {
+    const eb = document.getElementById('err-banner');
+    eb.textContent = `Could not load explainer dataset: ${err.message}. Please refresh.`;
+    eb.style.display = 'block';
+    return;
+  }
+
+  // Top tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => switchView(btn.dataset.view);
+  });
+
+  // Learn tab natural clip pills
+  const natCases = DATA.cases.filter(c => c.group === 'natural');
+  const lcp = document.getElementById('learn-clip-pills');
+  lcp.innerHTML = natCases.map(c =>
+    `<button class="pill ${c.case_id === state.learnCaseId ? 'active' : ''}" data-case="${c.case_id}">${esc(c.short_label)}</button>`
+  ).join('');
+  lcp.querySelectorAll('.pill').forEach(b => {
+    b.onclick = () => {
+      learnStopVideo();
+      state.learnCaseId = b.dataset.case;
+      state.learnHighlight = 'all';
+      state.learnLockedHi = null;
+      lcp.querySelectorAll('.pill').forEach(x => x.classList.toggle('active', x === b));
+      renderLearnStepBody();
+      syncLearnVideos(true);
+    };
+  });
+
+  // Learn stepper
+  document.querySelectorAll('#learn-stepper .pill').forEach(b => {
+    b.onclick = () => {
+      learnStopVideo();
+      state.learnStep = Number(b.dataset.step);
+      state.learnHighlight = 'all';
+      state.learnLockedHi = null;
+      renderLearnStepBody();
+      syncLearnVideos(false);
+    };
+  });
+  document.getElementById('learn-prev').onclick = () => {
+    if (state.learnStep > 1) { learnStopVideo(); state.learnStep--; state.learnHighlight = 'all'; state.learnLockedHi = null; renderLearnStepBody(); syncLearnVideos(false); }
+  };
+  document.getElementById('learn-next').onclick = () => {
+    if (state.learnStep < 4) { learnStopVideo(); state.learnStep++; state.learnHighlight = 'all'; state.learnLockedHi = null; renderLearnStepBody(); syncLearnVideos(false); }
+    else { state.evCaseId = state.learnCaseId; switchView('evidence'); }
+  };
+
+  // Learn video controls with native play/pause sync
+  const lvR = document.getElementById('learn-vid-real');
+  const lvM = document.getElementById('learn-vid-mask');
+  const lSlider = document.getElementById('learn-slider');
+  const lPlay = document.getElementById('learn-play-btn');
+  lvR.onplay = () => { state.learnPlaying = true; lPlay.textContent = 'Pause'; };
+  lvR.onpause = () => { state.learnPlaying = false; lPlay.textContent = 'Play'; };
+  lvR.ontimeupdate = () => {
+    if (state.learnPlaying && lvR.duration) {
+      state.learnTFrac = lvR.currentTime / lvR.duration;
+      lSlider.value = Math.round(state.learnTFrac * 100);
+      if (state.learnStep === 3 && Math.abs(lvM.currentTime - lvR.currentTime) > 0.12) {
+        lvM.currentTime = lvR.currentTime;
+      }
+      drawLearnCanvas();
+    }
+  };
+  lSlider.oninput = () => {
+    learnStopVideo();
+    state.learnTFrac = Number(lSlider.value) / 100;
+    syncLearnVideos(false);
+  };
+  lPlay.onclick = () => {
+    if (state.learnPlaying) {
+      learnStopVideo();
+    } else {
+      state.learnLockedHi = null;
+      state.learnHighlight = 'all';
+      const p1 = lvR.play();
+      if (state.learnStep === 3) { lvM.currentTime = lvR.currentTime; lvM.play().catch(() => {}); }
+      if (p1 && p1.catch) p1.catch(() => { state.learnPlaying = false; lPlay.textContent = 'Play'; });
+    }
+  };
+
+  // Evidence case pills (Natural FIRST, then Synthetic & MotionBench secondary!)
+  const ecp = document.getElementById('ev-case-pills');
+  const groups = [
+    ['Real:', DATA.cases.filter(c => c.group === 'natural')],
+    ['Synth:', DATA.cases.filter(c => c.group === 'synthetic')],
+    ['MB:', DATA.cases.filter(c => c.group === 'motionbench')],
+  ];
+  ecp.innerHTML = groups.map(([glbl, list]) =>
+    `<span class="pill-sep">${glbl}</span>` +
+    list.map(c => `<button class="pill ${c.case_id === state.evCaseId ? 'active' : ''}" data-case="${c.case_id}">${esc(c.short_label.replace(' (Real)', '').replace(' (Synthetic)', '').replace(' (MB)', ''))}</button>`).join('')
+  ).join('');
+  ecp.querySelectorAll('.pill').forEach(b => {
+    b.onclick = () => {
+      evStopVideo();
+      state.evCaseId = b.dataset.case;
+      state.evMotIdx = 0;
+      ecp.querySelectorAll('.pill').forEach(x => x.classList.toggle('active', x === b));
+      renderEvidence();
+      syncEvVideos(true);
+    };
+  });
+
+  // Evidence trace mode toggle
+  document.querySelectorAll('#ev-trace-toggle .pill').forEach(b => {
+    b.onclick = () => {
+      state.evTraceMode = b.dataset.tmode;
+      document.querySelectorAll('#ev-trace-toggle .pill').forEach(x => x.classList.toggle('active', x === b));
+      renderEvidence();
+    };
+  });
+
+  // Evidence video controls (synchronized dual videos + clean native play/pause sync!)
+  const evR = document.getElementById('ev-vid-real');
+  const evM = document.getElementById('ev-vid-mask');
+  const evSlider = document.getElementById('ev-slider');
+  const evPlay = document.getElementById('ev-play-btn');
+  evR.onplay = () => { state.evPlaying = true; updateEvPlayBtnLabel(); };
+  evR.onpause = () => { state.evPlaying = false; updateEvPlayBtnLabel(); };
+  evR.ontimeupdate = () => {
+    if (state.evPlaying && evR.duration) {
+      state.evTFrac = evR.currentTime / evR.duration;
+      evSlider.value = Math.round(state.evTFrac * 100);
+      if (Math.abs(evM.currentTime - evR.currentTime) > 0.12) evM.currentTime = evR.currentTime;
+      drawEvStage();
+    }
+  };
+  evSlider.oninput = () => {
+    evStopVideo();
+    state.evTFrac = Number(evSlider.value) / 100;
+    syncEvVideos(false);
+  };
+  evPlay.onclick = () => {
+    const c = getCase(state.evCaseId);
+    if (!c.video_file) {
+      state.evTFrac = (state.evTFrac + 0.25) % 1.0;
+      evSlider.value = Math.round(state.evTFrac * 100);
+      drawEvStage();
+      return;
+    }
+    if (state.evPlaying) {
+      evStopVideo();
+    } else {
+      evM.currentTime = evR.currentTime;
+      const p1 = evR.play();
+      evM.play().catch(() => {});
+      if (p1 && p1.catch) p1.catch(() => { state.evPlaying = false; updateEvPlayBtnLabel(); });
+    }
+  };
+
+  // 64s narrated overview modal
+  const vidModal = document.getElementById('vid-modal');
+  const overviewVid = document.getElementById('overview-vid');
+  const closeOverview = () => {
+    overviewVid.pause();
+    vidModal.classList.remove('open');
+  };
+  document.getElementById('open-overview-btn').onclick = () => {
+    learnStopVideo();
+    evStopVideo();
+    vidModal.classList.add('open');
+    if (overviewVid.readyState === 0) overviewVid.load();
+    overviewVid.play().catch(() => {});
+  };
+  document.getElementById('close-overview-btn').onclick = closeOverview;
+  vidModal.onclick = e => { if (e.target === vidModal) closeOverview(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && vidModal.classList.contains('open')) closeOverview(); });
+
+  renderLearnStepBody();
+  syncLearnVideos(true);
+  renderForensic();
+}
+
+init();
+</script>
+</body>
+</html>

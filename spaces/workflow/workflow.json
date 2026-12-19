@@ -1,0 +1,535 @@
+{
+  "schema_version": "2",
+  "name": "Motion-o vs Open-o3 Video: 3-Arm Trajectory & Motion-Masking Audit",
+  "description": "Side-by-side gr.Workflow comparing Open-o3 Video (baseline), Open-o3 + MCoT (no r_ground), and Open-o3 + MCoT (+r_ground) on real video vs frozen-keyframe motion-masked video, with geometric trajectory consistency checks and Table 2 reproduction verdict (arXiv:2603.18856).",
+  "references": [
+    {
+      "id": "ref_case",
+      "role": "reference",
+      "label": "Case ID (0-14, or cc0_east_ball)",
+      "asset_type": "text",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Case ID (0-14, or cc0_east_ball)",
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Case ID (0-14, or cc0_east_ball)",
+          "type": "text"
+        }
+      ],
+      "data": {
+        "out": "cc0_east_ball"
+      },
+      "x": 20,
+      "y": 180,
+      "width": 250
+    },
+    {
+      "id": "ref_mode",
+      "role": "reference",
+      "label": "Video mode (real | motion_masked)",
+      "asset_type": "text",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Video mode (real | motion_masked)",
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Video mode (real | motion_masked)",
+          "type": "text"
+        }
+      ],
+      "data": {
+        "out": "real"
+      },
+      "x": 20,
+      "y": 380,
+      "width": 250
+    }
+  ],
+  "operators": [
+    {
+      "id": "op_load",
+      "role": "operator",
+      "kind": "fn",
+      "source": "fn",
+      "fn": "load_case",
+      "label": "1. Load case & video mode",
+      "inputs": [
+        {
+          "id": "in_case_id",
+          "label": "case_id",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "in_video_mode",
+          "label": "video_mode",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Case bundle",
+          "type": "json",
+          "output_index": 0
+        },
+        {
+          "id": "out_1",
+          "label": "Question summary",
+          "type": "markdown",
+          "output_index": 1
+        }
+      ],
+      "data": {},
+      "x": 320,
+      "y": 270,
+      "width": 260
+    },
+    {
+      "id": "op_base",
+      "role": "operator",
+      "kind": "fn",
+      "source": "fn",
+      "fn": "run_open_o3_baseline",
+      "label": "2a. Open-o3 Video (earlier work)",
+      "inputs": [
+        {
+          "id": "in_case_bundle",
+          "label": "case_bundle",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Baseline output",
+          "type": "json",
+          "output_index": 0
+        }
+      ],
+      "data": {},
+      "x": 640,
+      "y": 60,
+      "width": 260
+    },
+    {
+      "id": "op_novg",
+      "role": "operator",
+      "kind": "fn",
+      "source": "fn",
+      "fn": "run_mcot_no_vg",
+      "label": "2b. Open-o3 + MCoT (no r_ground)",
+      "inputs": [
+        {
+          "id": "in_case_bundle",
+          "label": "case_bundle",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "MCoT no-vg output",
+          "type": "json",
+          "output_index": 0
+        }
+      ],
+      "data": {},
+      "x": 640,
+      "y": 270,
+      "width": 260
+    },
+    {
+      "id": "op_vg",
+      "role": "operator",
+      "kind": "fn",
+      "source": "fn",
+      "fn": "run_mcot_with_vg",
+      "label": "2c. Open-o3 + MCoT (+r_ground)",
+      "inputs": [
+        {
+          "id": "in_case_bundle",
+          "label": "case_bundle",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "MCoT +vg output",
+          "type": "json",
+          "output_index": 0
+        }
+      ],
+      "data": {},
+      "x": 640,
+      "y": 480,
+      "width": 260
+    },
+    {
+      "id": "op_geom",
+      "role": "operator",
+      "kind": "fn",
+      "source": "fn",
+      "fn": "verify_trajectory_geometry",
+      "label": "3. Geometric trajectory verifier",
+      "inputs": [
+        {
+          "id": "in_case_bundle",
+          "label": "case_bundle",
+          "type": "json",
+          "required": true
+        },
+        {
+          "id": "in_baseline",
+          "label": "baseline",
+          "type": "json",
+          "required": true
+        },
+        {
+          "id": "in_mcot_no_vg",
+          "label": "mcot_no_vg",
+          "type": "json",
+          "required": true
+        },
+        {
+          "id": "in_mcot_vg",
+          "label": "mcot_vg",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Geometry & STAT audit",
+          "type": "json",
+          "output_index": 0
+        }
+      ],
+      "data": {},
+      "x": 980,
+      "y": 180,
+      "width": 260
+    },
+    {
+      "id": "op_plot",
+      "role": "operator",
+      "kind": "fn",
+      "source": "fn",
+      "fn": "render_trajectory_canvas",
+      "label": "4. Render trajectory & compass card",
+      "inputs": [
+        {
+          "id": "in_case_bundle",
+          "label": "case_bundle",
+          "type": "json",
+          "required": true
+        },
+        {
+          "id": "in_geometry_audit",
+          "label": "geometry_audit",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Trajectory diagnostic",
+          "type": "image",
+          "output_index": 0
+        }
+      ],
+      "data": {},
+      "x": 980,
+      "y": 430,
+      "width": 260
+    },
+    {
+      "id": "op_board",
+      "role": "operator",
+      "kind": "fn",
+      "source": "fn",
+      "fn": "compare_and_apply_verdict",
+      "label": "5. Side-by-side scoreboard & verdict",
+      "inputs": [
+        {
+          "id": "in_case_bundle",
+          "label": "case_bundle",
+          "type": "json",
+          "required": true
+        },
+        {
+          "id": "in_geometry_audit",
+          "label": "geometry_audit",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Comparison & Verdict",
+          "type": "markdown",
+          "output_index": 0
+        }
+      ],
+      "data": {},
+      "x": 1320,
+      "y": 240,
+      "width": 260
+    }
+  ],
+  "subjects": [
+    {
+      "id": "sub_question",
+      "role": "subject",
+      "label": "Active case & options",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Active case & options",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Active case & options",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "x": 320,
+      "y": 560,
+      "width": 280
+    },
+    {
+      "id": "sub_plot",
+      "role": "subject",
+      "label": "Trajectory & <motion/> compass",
+      "asset_type": "image",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Trajectory & <motion/> compass",
+          "type": "image"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Trajectory & <motion/> compass",
+          "type": "image"
+        }
+      ],
+      "data": {},
+      "x": 1320,
+      "y": 470,
+      "width": 460
+    },
+    {
+      "id": "sub_board",
+      "role": "subject",
+      "label": "3-Model Scoreboard & Table 2 Verdict",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "3-Model Scoreboard & Table 2 Verdict",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "3-Model Scoreboard & Table 2 Verdict",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "x": 1660,
+      "y": 120,
+      "width": 480
+    },
+    {
+      "id": "sub_geom",
+      "role": "subject",
+      "label": "Parsed geometry & weight-diff JSON",
+      "asset_type": "json",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Parsed geometry & weight-diff JSON",
+          "type": "json"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Parsed geometry & weight-diff JSON",
+          "type": "json"
+        }
+      ],
+      "data": {},
+      "x": 1660,
+      "y": 470,
+      "width": 380
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from_node_id": "ref_case",
+      "from_port_id": "out",
+      "to_node_id": "op_load",
+      "to_port_id": "in_case_id",
+      "type": "text"
+    },
+    {
+      "id": "e2",
+      "from_node_id": "ref_mode",
+      "from_port_id": "out",
+      "to_node_id": "op_load",
+      "to_port_id": "in_video_mode",
+      "type": "text"
+    },
+    {
+      "id": "e3",
+      "from_node_id": "op_load",
+      "from_port_id": "out_1",
+      "to_node_id": "sub_question",
+      "to_port_id": "in",
+      "type": "markdown"
+    },
+    {
+      "id": "e4",
+      "from_node_id": "op_load",
+      "from_port_id": "out_0",
+      "to_node_id": "op_base",
+      "to_port_id": "in_case_bundle",
+      "type": "json"
+    },
+    {
+      "id": "e5",
+      "from_node_id": "op_load",
+      "from_port_id": "out_0",
+      "to_node_id": "op_novg",
+      "to_port_id": "in_case_bundle",
+      "type": "json"
+    },
+    {
+      "id": "e6",
+      "from_node_id": "op_load",
+      "from_port_id": "out_0",
+      "to_node_id": "op_vg",
+      "to_port_id": "in_case_bundle",
+      "type": "json"
+    },
+    {
+      "id": "e7",
+      "from_node_id": "op_load",
+      "from_port_id": "out_0",
+      "to_node_id": "op_geom",
+      "to_port_id": "in_case_bundle",
+      "type": "json"
+    },
+    {
+      "id": "e8",
+      "from_node_id": "op_base",
+      "from_port_id": "out_0",
+      "to_node_id": "op_geom",
+      "to_port_id": "in_baseline",
+      "type": "json"
+    },
+    {
+      "id": "e9",
+      "from_node_id": "op_novg",
+      "from_port_id": "out_0",
+      "to_node_id": "op_geom",
+      "to_port_id": "in_mcot_no_vg",
+      "type": "json"
+    },
+    {
+      "id": "e10",
+      "from_node_id": "op_vg",
+      "from_port_id": "out_0",
+      "to_node_id": "op_geom",
+      "to_port_id": "in_mcot_vg",
+      "type": "json"
+    },
+    {
+      "id": "e11",
+      "from_node_id": "op_load",
+      "from_port_id": "out_0",
+      "to_node_id": "op_plot",
+      "to_port_id": "in_case_bundle",
+      "type": "json"
+    },
+    {
+      "id": "e12",
+      "from_node_id": "op_geom",
+      "from_port_id": "out_0",
+      "to_node_id": "op_plot",
+      "to_port_id": "in_geometry_audit",
+      "type": "json"
+    },
+    {
+      "id": "e13",
+      "from_node_id": "op_plot",
+      "from_port_id": "out_0",
+      "to_node_id": "sub_plot",
+      "to_port_id": "in",
+      "type": "image"
+    },
+    {
+      "id": "e14",
+      "from_node_id": "op_load",
+      "from_port_id": "out_0",
+      "to_node_id": "op_board",
+      "to_port_id": "in_case_bundle",
+      "type": "json"
+    },
+    {
+      "id": "e15",
+      "from_node_id": "op_geom",
+      "from_port_id": "out_0",
+      "to_node_id": "op_board",
+      "to_port_id": "in_geometry_audit",
+      "type": "json"
+    },
+    {
+      "id": "e16",
+      "from_node_id": "op_board",
+      "from_port_id": "out_0",
+      "to_node_id": "sub_board",
+      "to_port_id": "in",
+      "type": "markdown"
+    },
+    {
+      "id": "e17",
+      "from_node_id": "op_geom",
+      "from_port_id": "out_0",
+      "to_node_id": "sub_geom",
+      "to_port_id": "in",
+      "type": "json"
+    }
+  ]
+}

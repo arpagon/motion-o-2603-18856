@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2309090b'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23f87171' stroke-width='3'/></svg>" />
+<title>Motion-o (arXiv:2603.18856) · Full MotionBench DEV Modal Reproduction</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --panel: #ffffff;
+    --panel-2: #f4f4f5;
+    --ink: #09090b;
+    --muted: #52525b;
+    --border: #e4e4e7;
+    --accent: #2563eb;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --amber: #d97706;
+    --green: #16a34a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #09090b;
+      --panel: #111113;
+      --panel-2: #18181b;
+      --ink: #fafafa;
+      --muted: #a1a1aa;
+      --border: #27272a;
+      --accent: #38bdf8;
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --green: #4ade80;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+  .pill {
+    display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px;
+    background: var(--red-soft); color: var(--red); margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.03em; line-height: 1.15; }
+  .lead { color: var(--muted); font-size: 16px; margin: 0 0 24px; max-width: 780px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 28px; }
+  @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi .val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 2px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin: 18px 0; }
+  h2 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.02em; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { font-size: 11.5px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.03em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--panel-2); padding: 2px 5px; border-radius: 5px; }
+  pre { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 12.5px; }
+  .video-box { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; margin: 14px 0; }
+  .video-box video { width: 100%; display: block; max-height: 520px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .btn {
+    display: inline-block; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--ink); text-decoration: none;
+  }
+  .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">NeurIPS 2026 Repro · Verdict: Falsified</span>
+  <h1>Motion-o (arXiv:2603.18856): Full MotionBench DEV Audit on Modal</h1>
+  <p class="lead">
+    Independent, full-split evaluation of <code>marinero4972/Open-o3-Video</code> vs. <code>bishoygaloaa/motion-o</code> (<code>open-o3-mcot-no-vg</code> &amp; <code>open-o3-mcot</code>) across all <b>4,018 MotionBench DEV questions (2,706 videos, 0 missing)</b>, paired with a 729-tensor safetensors forensic audit, 4-protocol confounder elimination, and frozen-keyframe motion-masking tests.
+  </p>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">Measured Table 2 Gap</div>
+      <div class="val" style="color:var(--red)">-0.10 pts</div>
+      <div class="sub">vs. +18.0 pts claimed (McNemar p = 0.793)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Full DEV Coverage</div>
+      <div class="val">12,054 evals</div>
+      <div class="sub">4,018 × 3 arms · 0 missing · 0 decode errors</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">GRPO Weight Delta</div>
+      <div class="val">6.1 × 10⁻⁵</div>
+      <div class="sub">max |Δw| (+vg vs no-vg) ≈ 1–2 BF16 ULPs</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">MCoT STAT Collapse</div>
+      <div class="val">90.2%</div>
+      <div class="sub">148/164 &lt;motion/&gt; tags in +vg predict STAT</div>
+    </div>
+  </div>
+
+  <div id="demo-video-card" class="card" style="display:none;">
+    <h2>90-Second Narrated Walkthrough</h2>
+    <div class="video-box">
+      <video id="demo-video" controls preload="metadata" src="demo_walkthrough.mp4"></video>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. Paper Table 2 Claim vs. Full Measured Results (n = 4,018)</h2>
+    <table>
+      <thead>
+        <tr><th>Model Arm</th><th class="num">Paper</th><th class="num">Measured</th><th>95% Wilson CI</th><th class="num">Δ vs Base</th><th class="num">Exact Match</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Open-o3 Video (Baseline)</td><td class="num">45.0%</td><td class="num"><b>58.31%</b></td><td>[56.78%, 59.83%]</td><td class="num">—</td><td class="num">—</td></tr>
+        <tr><td>Open-o3 + MCoT (no r<sub>ground</sub>)</td><td class="num">60.0%</td><td class="num"><b>58.06%</b></td><td>[56.53%, 59.58%]</td><td class="num">-0.25 pts</td><td class="num">95.64%</td></tr>
+        <tr><td>Open-o3 + MCoT (+r<sub>ground</sub>)</td><td class="num">63.0%</td><td class="num"><b>58.21%</b></td><td>[56.68%, 59.73%]</td><td class="num"><b>-0.10 pts</b></td><td class="num">95.79%</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin:10px 0 0;font-size:13px;">
+      Between <code>open-o3-mcot-no-vg</code> and <code>open-o3-mcot</code>, predictions match on <b>3,974 / 4,018 (98.90%)</b> questions (net +6 questions, two-sided McNemar p = 0.405).
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>2. Six-Category Breakdown (MotionBench DEV, n = 4,018)</h2>
+    <div id="svg-chart"></div>
+    <table>
+      <thead>
+        <tr><th>Category</th><th class="num">N</th><th class="num">Open-o3 Video</th><th class="num">+MCoT (no-vg)</th><th class="num">+MCoT (+vg)</th><th class="num">Δ (+vg−Base)</th></tr>
+      </thead>
+      <tbody id="cat-body"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. Why Did the Released Checkpoints Collapse? (Three Independent Proofs)</h2>
+    <ol style="padding-left:20px;margin:8px 0;">
+      <li><b>Baseline under-reporting / harness mismatch:</b> Under the authors' own <code>scripts/eval_motionbench.py</code>, <code>Open-o3 Video</code> already achieves <b>58.31%</b> rather than 45.0%.</li>
+      <li><b>GRPO weight stagnation at BF16 precision floor:</b> Across all 729 safetensors tensors, SFT moved the 112 attention LoRA matrices by <code>global_L2 = 3.7580</code> (<code>max_abs = 0.004272</code>), whereas GRPO (<code>--learning_rate 5e-7</code>, LoRA <code>r=16</code>, <code>beta=0.04</code>, BF16, 600–1,000 steps) separated <code>no-vg</code> and <code>+vg</code> by only <code>global_L2 = 0.0586</code> (<code>rel_L2 = 2.72e-5</code>, <code>max_abs = 0.000061</code> ≈ 1–2 BF16 ULPs).</li>
+      <li><b>STAT tag collapse &amp; motion-masking insensitivity:</b> Under Appendix F.3's unified MCoT prompt (n = 120), <b>90.2% (148/164)</b> of <code>+vg</code>'s emitted <code>&lt;motion/&gt;</code> tags predict <code>STAT/stationary/stable</code> (visually verified on <code>KeHqCqrqQCiLxnlk</code>, where player #25 leaps ~135 px upward against a nearly static camera yet gets tagged <code>STAT</code> twice). Replacing intermediate frames with 2 frozen keyframes actually <i>raised</i> <code>+vg</code> accuracy from <code>50.00% → 54.17%</code> (73.3% answers unchanged).</li>
+      <li><b>Root cause in the training-data &amp; label pipeline:</b> Auditing <code>scripts/augment_discrete_motion.py</code> + <code>STGR-SFT/RL</code> + <code>bishoygaloaa/Motion-o-MCoT-PLM-motion-keyframes</code> reveals (a) <b>61.36% STAT</b> across full <code>STGR-SFT</code> (77–90% in non-PLM sources via <code>tag_single_frame=True</code> &amp; <code>norm_speed &lt; 0.02</code>), (b) <b>100.0% STAT (16,175/16,175)</b> in <code>STGR-RL</code> from a 1-entry <code>key_frames</code> bug, and (c) <b>58.2%</b> <code>&lt;box&gt;</code>-vs-<code>&lt;motion/&gt;</code> mismatch after 1 fps dense box injection because tags were never recomputed.</li>
+      <li><b>Zero inference-stack confounders:</b> Native Hugging Face <code>transformers==5.1.0</code> (exact saved checkpoint version, zero vLLM, <code>mrope_section=[16,24,24]</code> active) produced <b>30/30 (100.0%) identical predictions</b> across all 3 arms; <code>N=64</code> frames (Appendix F.1) gave <code>+0.83 pts</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>4. Constructive Diagnostic Experiment: Validating the Engineering Fix on Modal</h2>
+    <p class="muted" style="margin:0 0 10px;font-size:13.5px;">
+      Strictly separated from Table 2: a controlled 42-step LoRA GRPO A/B ablation on Modal <code>1× H200</code> starting from <code>open-o3-mcot-no-vg</code> (42 disjoint train videos, 60 completely unseen held-out MotionBench DEV videos, 0 video overlap).
+    </p>
+    <table>
+      <thead>
+        <tr><th>Condition (n = 60 unseen held-out, Mode B)</th><th class="num">Eff. Steps</th><th class="num">Post-BF16 L2</th><th class="num">max |Δw|</th><th class="num">Held-Out Acc</th><th class="num">Mask Dir-Flip</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pre-GRPO (<code>open-o3-mcot-no-vg</code>)</td><td class="num">—</td><td class="num">0.000000</td><td class="num">0.000000</td><td class="num">41.67% (25/60)</td><td class="num">29.17%</td></tr>
+        <tr><td>Arm A: Author-Recipe Control (BF16, <code>lr=5e-7</code>, <code>β=0.04</code>)</td><td class="num">27 / 42</td><td class="num">0.000768</td><td class="num">0.0000038</td><td class="num">40.00% (24/60)</td><td class="num">29.17%</td></tr>
+        <tr><td><b>Arm B: Constructive Patch</b> (FP32 master, <code>lr=2e-5</code>, <code>β=0.01</code>, geom)</td><td class="num"><b>41 / 42</b></td><td class="num"><b>0.241121 (314×)</b></td><td class="num"><b>0.0001221</b></td><td class="num"><b>48.33% (29/60)</b></td><td class="num"><b>41.67%</b></td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin:10px 0 0;font-size:13px;">
+      <b>Key constructive insight:</b> FP32 master LoRA weights + <code>lr=2e-5</code> + dense geometric reward unblocked GRPO weight updates by <b>314×</b> and lifted unseen held-out accuracy by <b>+6.67 pts</b> (+8.33 pts vs control). Crucially, greedy <code>STAT</code> tags stayed 100% because the SFT prior starves on-policy exploration—showing that <b>class-balanced SFT must precede FP32-master GRPO</b>. Reusable audit tool: <code>scripts/check_grpo_health.py</code>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>5. One-Command Modal Reproduction</h2>
+    <pre>./run.sh --full
+python3 scripts/falsify_claim.py --results results.json --weight-audit outputs/forensic_weight_audit.json
+python3 scripts/check_grpo_health.py --weight-audit outputs/forensic_weight_audit.json</pre>
+    <p class="muted" style="font-size:13px;margin:6px 0 0;">
+      Hardware: Modal 6× H100/H200 (20.6 min wall-clock) · Exact container: <code>Dockerfile</code> + <code>requirements.txt</code> (209 pinned packages) · Raw logs (including failed setup runs): <code>logs/</code> · Machine-readable metrics: <code>results.json</code>.
+    </p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/motion-o-2603-18856-explainer" target="_blank" rel="noopener">Interactive Explainer</a>
+      <a class="btn" href="https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/motion-o-2603-18856-workflow" target="_blank" rel="noopener">gr.Workflow Audit App</a>
+      <a class="btn" href="https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/motion-o-motionbench-dev-traces" target="_blank" rel="noopener">Open Artifact Dataset</a>
+      <a class="btn" href="https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/motion-o-2603-18856-agent-trace" target="_blank" rel="noopener">Raw Agent Trace</a>
+    </div>
+  </div>
+</div>
+
+<script>
+fetch('demo_walkthrough.mp4', { method: 'HEAD' }).then(r => {
+  if (r.ok) document.getElementById('demo-video-card').style.display = 'block';
+}).catch(() => {});
+
+fetch('results.json').then(r => r.json()).then(res => {
+  const cats = Object.keys(res.arms.open_o3_video.by_category).sort();
+  const body = document.getElementById('cat-body');
+  const rows = cats.map(c => ({
+    name: c,
+    n: res.arms.open_o3_video.by_category[c].n,
+    b: res.arms.open_o3_video.by_category[c].acc_upstream,
+    nv: res.arms.open_o3_mcot_no_vg.by_category[c].acc_upstream,
+    vg: res.arms.open_o3_mcot.by_category[c].acc_upstream,
+  }));
+  body.innerHTML = rows.map(r => `
+    <tr>
+      <td>${r.name}</td><td class="num">${r.n}</td>
+      <td class="num">${r.b.toFixed(2)}%</td><td class="num">${r.nv.toFixed(2)}%</td>
+      <td class="num">${r.vg.toFixed(2)}%</td>
+      <td class="num">${(r.vg - r.b >= 0 ? '+' : '') + (r.vg - r.b).toFixed(2)}</td>
+    </tr>`).join('');
+
+  const W = 880, H = 220, pL = 40, pB = 34, pT = 18, pR = 14;
+  const pW = W - pL - pR, pH = H - pT - pB;
+  const gW = pW / rows.length, bW = 20;
+  let svg = '';
+  for (let g = 0; g <= 80; g += 20) {
+    const y = pT + pH * (1 - g / 85);
+    svg += `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12"/>`;
+    svg += `<text x="${pL-6}" y="${y+3}" font-size="10" text-anchor="end" fill="currentColor" fill-opacity="0.6">${g}%</text>`;
+  }
+  const y63 = pT + pH * (1 - 63 / 85);
+  const y45 = pT + pH * (1 - 45 / 85);
+  svg += `<line x1="${pL}" y1="${y63}" x2="${W-pR}" y2="${y63}" stroke="#38bdf8" stroke-dasharray="5 4" stroke-opacity="0.7"/>`;
+  svg += `<line x1="${pL}" y1="${y45}" x2="${W-pR}" y2="${y45}" stroke="#f87171" stroke-dasharray="5 4" stroke-opacity="0.7"/>`;
+  rows.forEach((r, i) => {
+    const cx = pL + i * gW + gW / 2;
+    [[r.b,'#94a3b8'],[r.nv,'#f59e0b'],[r.vg,'#38bdf8']].forEach(([v, col], j) => {
+      const h = (v / 85) * pH;
+      svg += `<rect x="${cx + (j - 1.5) * (bW + 3)}" y="${pT + pH - h}" width="${bW}" height="${h}" rx="3" fill="${col}"/>`;
+    });
+    svg += `<text x="${cx}" y="${H-12}" font-size="10.5" text-anchor="middle" fill="currentColor">${r.name.replace('Location-related ','Loc. ').replace('Motion-related Objects','Motion Objects')}</text>`;
+  });
+  document.getElementById('svg-chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${svg}</svg><div class="muted" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:12px;margin-top:4px;"><span><b style="color:#94a3b8">■</b> Open-o3 Video (58.31%)</span><span><b style="color:#f59e0b">■</b> +MCoT no-vg (58.06%)</span><span><b style="color:#38bdf8">■</b> +MCoT +vg (58.21%)</span><span><b style="color:#f87171">┄</b> Paper Base (45%)</span><span><b style="color:#38bdf8">┄</b> Paper +vg (63%)</span></div>`;
+});
+</script>
+</body>
+</html>

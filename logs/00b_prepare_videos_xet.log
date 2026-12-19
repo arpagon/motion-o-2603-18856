@@ -1,0 +1,78 @@
+✓ Initialized. View run at 
+https://modal.com/apps/modal-workspace/main/ap-kQUcPnxd8Di4jS93ajZNHM
+✓ Created objects.
+├── 🔨 Created mount 
+│   /home/user/Workspace/arpagon/motion
+│   -o-2603-18856/modal_app/prepare_data.py
+├── 🔨 Created function prepare_models.
+└── 🔨 Created function prepare_motionbench_dev.
+[prepare] Metadata ready: /vol/datasets/motionbench/MotionBench/video_info.meta.jsonl
+[prepare] Indexed MotionBench/public-dataset in 3 tree API pages (running total=2430)
+[prepare] Indexed MotionBench/self-collected in 3 tree API pages (running total=5385)
+[prepare] DEV QA count=4018, unique DEV videos=2706, missing_in_repo=0
+[prepare] Need to download 1717/2706 DEV videos via bulk Xet CAS...
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 894, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 187, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 215, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/prepare_data.py", line 195, in prepare_motionbench_dev
+    download_files(
+TypeError: download_files() missing 1 required positional argument: 'progress_updater'
+Stopping app - uncaught exception raised locally: TypeError("download_files() missing 1 required positional argument: 'progress_updater'").
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/user/Workspace/arpagon/motion │
+│ -o-2603-18856/modal_app/prepare_data.py:335 in main                          │
+│                                                                              │
+│   334 │   │   out["models"] = m_call.get()                                   │
+│ ❱ 335 │   elif only_videos:                                                  │
+│   336 │   │   out["videos"] = prepare_motionbench_dev.remote()               │
+│                                                                              │
+│ /opt/arpagon/uv/tools/modal/lib/python3.14/site-packages/modal/_object.py:46 │
+│ in wrapped                                                                   │
+│                                                                              │
+│    45 │   │   await self.hydrate()                                           │
+│ ❱  46 │   │   return await method(self, *args, **kwargs)                     │
+│    47                                                                        │
+│                                                                              │
+│ /opt/arpagon/uv/tools/modal/lib/python3.14/site-packages/modal/_functions.py │
+│ :1789 in remote                                                              │
+│                                                                              │
+│   1788 │   │                                                                 │
+│ ❱ 1789 │   │   return await self._call_function(args, kwargs)                │
+│   1790                                                                       │
+│                                                                              │
+│ /opt/arpagon/uv/tools/modal/lib/python3.14/site-packages/modal/_functions.py │
+│ :1727 in _call_function                                                      │
+│                                                                              │
+│   1726 │   │                                                                 │
+│ ❱ 1727 │   │   return await invocation.run_function()                        │
+│   1728                                                                       │
+│                                                                              │
+│ /opt/arpagon/uv/tools/modal/lib/python3.14/site-packages/modal/_functions.py │
+│ :498 in run_function                                                         │
+│                                                                              │
+│    497 │   │   │   # No more retries left.                                   │
+│ ❱  498 │   │   │   return await _process_result(                             │
+│    499 │   │   │   │   await_response.output.result, await_response.output.d │
+│                                                                              │
+│ /opt/arpagon/uv/tools/modal/lib/python3.14/site-packages/modal/_utils/functi │
+│ on_utils.py:548 in _process_result                                           │
+│                                                                              │
+│   547 │   │   │                                                              │
+│ ❱ 548 │   │   │   raise exc_with_hints(exc)                                  │
+│   549                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01M9R5DH9KHD5PB4596H2KE8SR)...      │
+│                                                                              │
+│ /root/prepare_data.py:195 in prepare_motionbench_dev                         │
+│                                                                              │
+│ ❱ 195 download_files(                                                        │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+TypeError: download_files() missing 1 required positional argument: 
+'progress_updater'

@@ -1,0 +1,21 @@
+{
+  "videos": {
+    "dataset_repo": "zai-org/MotionBench",
+    "dataset_revision": "f099db892172a015c489507c9abe56b036d960ef",
+    "dev_qa_count": 4018,
+    "dev_video_count": 2706,
+    "missing_video_count": 0,
+    "total_video_bytes": 6379871543,
+    "total_video_gb": 6.38,
+    "category_counts": {
+      "Action Order": 519,
+      "Motion-related Objects": 690,
+      "Repetition Count": 400,
+      "Location-related Motion": 546,
+      "Camera Motion": 385,
+      "Motion Recognition": 1478
+    },
+    "meta_sha256": "0f6cc2a3a329470d9d2e945480829b23937025a4aeb0f1fb9c63a0e91bbf6d3b",
+    "elapsed_sec": 124.5
+  }
+}
